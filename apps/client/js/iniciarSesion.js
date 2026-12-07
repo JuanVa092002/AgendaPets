@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const enlaceCliente = document.querySelector('a[href="#cliente"]');
   const seccionAdmin = document.getElementById("admin");
   const seccionCliente = document.getElementById("cliente");
-  const colorOk = "#7C9A4A";
+  const colorOk = "#1E6B52";
 
   const cambiarRol = (rolAMostrar) => {
     const esAdmin = rolAMostrar === "admin";

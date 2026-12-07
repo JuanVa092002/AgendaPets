@@ -47,13 +47,41 @@ jobs:
 
   deploy:
     needs: validate
-    # Bloqueado. El checkout de Actions no contiene .env.production.
-    # No quitar esta condicion hasta adaptar el script. Ver docs/deploy-pc.md.
-    if: false
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      needs.validate.result == 'success'
     runs-on: [self-hosted, linux, x64, agenda-pets-pc]
     steps:
-      - name: Deploy automatico bloqueado
+      - name: Desplegar desde el worktree del PC
+        env:
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
         shell: bash
         run: |
-          echo "Deploy automatico bloqueado. No se ejecuta el script de produccion."
-          exit 1
+          set -euo pipefail
+
+          if [[ ! "$DEPLOY_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo "SHA invalido. Se esperan 40 caracteres hexadecimales." >&2
+            exit 1
+          fi
+
+          bridge="/home/juanc/proovian/apps/AgendaPets/scripts/deploy-from-worktree.sh"
+          test -f "$bridge"
+          test ! -L "$bridge"
+          bash "$bridge" "$DEPLOY_SHA"
+
+      - name: Publicar la web del mismo SHA
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 1
+
+      - name: Firebase Hosting
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/local/bin/firebase deploy \
+            --only hosting:agendapets,hosting:agenda-pets \
+            --project agenda-petss \
+            --non-interactive

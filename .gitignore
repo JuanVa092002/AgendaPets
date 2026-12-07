@@ -16,5 +16,6 @@ backups/
 .DS_Store
 Thumbs.db
 actions-runner/
+technical_brief/private/
 .firebase/
 .cursor/

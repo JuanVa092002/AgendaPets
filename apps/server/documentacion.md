@@ -544,7 +544,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 **Respuesta de login:**
 ```json
 {
-  "token": "eyJhbGciOiJIUzI1NiJ9...",
+  "token": "TOKEN_DE_EJEMPLO",
   "tipo": "Bearer",
   "usuarioId": 1,
   "nombre": "Carlos Pérez",
@@ -762,7 +762,7 @@ curl -X POST http://localhost:8080/api/auth/login \
 **Respuesta esperada (200 OK):**
 ```json
 {
-  "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjYXJsb3MucGVyZXpAZW1haWwuY29tIiwicm9sIjoiQ0xJRU5URSIsImlhdCI6MTcyNTAwMDAwMCwiZXhwIjoxNzI1MDI4ODAwfQ...",
+  "token": "TOKEN_DE_EJEMPLO",
   "tipo": "Bearer",
   "usuarioId": 2,
   "nombre": "Carlos Pérez",

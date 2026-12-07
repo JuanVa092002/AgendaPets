@@ -1,7 +1,7 @@
 const KEY_INFO = "info_negocio";
 
 const infoInicial = {
-    nombre: "Peluquería",
+    nombre: "Software para peluquerías",
     correo: "admin@agendapets.com",
     direccion: "Chapinero, Bogotá",
     telefono: "+57 310 555 7890"
@@ -122,7 +122,7 @@ function aplicarHorariosEnDOM(horariosJsonRaw) {
 function aplicarEnDOM(info) {
     if (!info || !info.nombre) return;
 
-    document.querySelectorAll(".brand-subtitulo, .footer-subtitulo, #admin-negocio-subtitulo, #admin-saludo, .admin-user__chip, .admin-brand small, .mapa-split__titulo").forEach(el => {
+    document.querySelectorAll("#admin-negocio-subtitulo, #admin-saludo, .admin-user__chip, .admin-brand small, .mapa-split__titulo").forEach(el => {
         el.textContent = info.nombre;
     });
 

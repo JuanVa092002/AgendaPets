@@ -1,5 +1,94 @@
-/* Variables globales (styles.css) */
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300..600&family=Instrument+Serif:ital@1&display=swap");
+
+/* ==========================================================================
+   AgendaPets Design System Tokens
+   ========================================================================== */
 :root {
+  /* Canonical Typography Stack (Single Source of Truth) */
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  /* ------------------------------------------------------------------------
+     1. Canonical Design System Tokens (--ds-*)
+     ------------------------------------------------------------------------ */
+
+  /* Surfaces & Neutrals */
+  --ds-bg-canvas: #F7F5F0;       /* Warm Alabaster */
+  --ds-bg-surface: #FFFDF9;      /* Pure Linen */
+  --ds-bg-muted: #EDEAE2;        /* Soft Stone */
+
+  /* Ink & Text */
+  --ds-ink-primary: #1C2119;     /* Deep Botanical Ink */
+  --ds-ink-body: #363D32;        /* Charcoal Moss */
+  --ds-ink-muted: #636B5E;       /* Muted Sage Slate */
+
+  /* Borders */
+  --ds-border-whisper: rgba(28, 33, 25, 0.10);
+  --ds-border-strong: rgba(28, 33, 25, 0.20);
+
+  /* Brand Accent & Semantic States */
+  --ds-accent-primary: #3A4F33;  /* Deep Olive */
+  --ds-accent-hover: #2D3E27;    /* Deep Olive Hover */
+  --ds-accent-warm: #B86B5A;     /* Soft Terracotta (editorial warmth only) */
+  --ds-state-success: #2E6B46;   /* Success Forest */
+  --ds-state-warning: #A66B1F;   /* Warning Amber */
+  --ds-state-danger: #A83D32;    /* Danger Clay */
+
+  /* Typography */
+  --ds-font-display: var(--font-sans);
+  --ds-font-sans: var(--font-sans);
+  --ds-font-mono: var(--font-mono);
+
+  /* Fluid Type Scale */
+  --ds-text-xs: 0.75rem;
+  --ds-text-sm: 0.875rem;
+  --ds-text-base: 1rem;
+  --ds-text-lg: 1.125rem;
+  --ds-text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --ds-text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --ds-text-3xl: clamp(2rem, 1.6rem + 1.8vw, 2.75rem);
+  --ds-text-hero: clamp(2.5rem, 1.9rem + 2.8vw, 4rem);
+
+  /* Spacing Scale */
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.5rem;
+  --ds-space-6: 2rem;
+  --ds-space-8: 3rem;
+  --ds-space-10: 4rem;
+  --ds-space-12: 5rem;
+  --ds-space-16: 7rem;
+
+  /* Radii */
+  --ds-radius-sm: 0.5rem;
+  --ds-radius-md: 0.875rem;
+  --ds-radius-lg: 1.25rem;
+  --ds-radius-xl: 1.75rem;
+  --ds-radius-full: 9999px;
+
+  /* Warm-Tinted Shadows */
+  --ds-shadow-sm: 0 1px 2px rgba(28, 33, 25, 0.05);
+  --ds-shadow-md: 0 8px 24px rgba(28, 33, 25, 0.07);
+  --ds-shadow-lg: 0 20px 48px rgba(28, 33, 25, 0.10);
+  --ds-shadow-xl: 0 32px 64px rgba(28, 33, 25, 0.12);
+
+  /* Motion & Interaction */
+  --ds-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ds-duration-fast: 150ms;
+  --ds-duration-base: 240ms;
+  --ds-duration-slow: 420ms;
+
+  /* Layout */
+  --ds-container-max: 80rem;
+  --ds-nav-height: 5rem;
+  --ds-tap-min: 2.75rem;         /* 44px minimum touch target */
+
+  /* ------------------------------------------------------------------------
+     2. Legacy Compatibility Aliases (do not remove until pages migrate)
+     ------------------------------------------------------------------------ */
   --ap-crema: #FAF8F2;
   --ap-cards: #FFFDF9;
   --ap-verdeOscuro: #4D5C2D;
@@ -20,23 +109,23 @@
   --ap-tan: #E7D9B5;
 
   /* Home */
-  --color-bg: #F6F3EA;
-  --color-bg-elevated: #FFFFFF;
-  --color-bg-muted: #EDE8DC;
-  --color-primary: #4D5C2D;
-  --color-primary-hover: #3E4A24;
-  --color-accent: #4F8020;
+  --color-bg: var(--ds-bg-canvas);
+  --color-bg-elevated: var(--ds-bg-surface);
+  --color-bg-muted: var(--ds-bg-muted);
+  --color-primary: var(--ds-accent-primary);
+  --color-primary-hover: var(--ds-accent-hover);
+  --color-accent: var(--ds-accent-primary);
   --color-accent-soft: #A8C48A;
   --color-accent-muted: #E7D9B5;
-  --color-text: #4D5C2D;
-  --color-text-body: #3B4330;
-  --color-text-secondary: #4A5340;
-  --color-text-muted: #5D6652;
-  --color-border: rgba(77, 92, 45, 0.12);
-  --color-border-strong: rgba(77, 92, 45, 0.22);
+  --color-text: var(--ds-ink-primary);
+  --color-text-body: var(--ds-ink-body);
+  --color-text-secondary: var(--ds-ink-body);
+  --color-text-muted: var(--ds-ink-muted);
+  --color-border: var(--ds-border-whisper);
+  --color-border-strong: var(--ds-border-strong);
   --color-star: #E8B84A;
-  --font-display: "Original Surfer", "Comfortaa", serif;
-  --font-body: "Montserrat", system-ui, sans-serif;
+  --font-display: var(--ds-font-display);
+  --font-body: var(--ds-font-sans);
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -52,14 +141,14 @@
   --radius-lg: 1.25rem;
   --radius-xl: 1.75rem;
   --radius-full: 9999px;
-  --shadow-sm: 0 1px 2px rgba(44, 51, 25, 0.06);
-  --shadow-md: 0 8px 24px rgba(44, 51, 25, 0.08);
-  --shadow-lg: 0 20px 48px rgba(44, 51, 25, 0.12);
-  --shadow-xl: 0 32px 64px rgba(44, 51, 25, 0.14);
-  --motion-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --motion-base: 280ms cubic-bezier(0.4, 0, 0.2, 1);
-  --motion-slow: 480ms cubic-bezier(0.22, 1, 0.36, 1);
-  --container-max: 72rem;
+  --shadow-sm: var(--ds-shadow-sm);
+  --shadow-md: var(--ds-shadow-md);
+  --shadow-lg: var(--ds-shadow-lg);
+  --shadow-xl: var(--ds-shadow-xl);
+  --motion-fast: var(--ds-duration-fast) var(--ds-ease-out);
+  --motion-base: var(--ds-duration-base) var(--ds-ease-out);
+  --motion-slow: var(--ds-duration-slow) var(--ds-ease-out);
+  --container-max: var(--ds-container-max);
   --nav-height: 5rem;
 
   /* Auth / reservar */

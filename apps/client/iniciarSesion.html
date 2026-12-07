@@ -4,96 +4,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión | AgendaPets</title>
+    <title>Acceso | AgendaPets</title>
     <link rel="icon" type="image/png" href="./assets/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Montserrat:wght@100..900&display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Original+Surfer&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300..600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/tokens.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components/footer.css">
-    <link rel="stylesheet" href="css/pages/login.page.css">
-    <link rel="stylesheet" href="css/components/navbar.css">
-    <link rel="stylesheet" href="css/components/auth.css">
+    <link rel="stylesheet" href="css/tokens.css?v=4">
+    <link rel="stylesheet" href="css/base.css?v=4">
+    <link rel="stylesheet" href="css/components/footer.css?v=4">
+    <link rel="stylesheet" href="css/pages/login.page.css?v=5">
+    <link rel="stylesheet" href="css/components/navbar.css?v=4">
+    <link rel="stylesheet" href="css/components/auth.css?v=5">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
 </head>
 
 <body class="iniciarSecion-body">
-    <!-- TRAE NAVBAR -->
-    <div id="navbar-container"></div>
+    <header class="auth-topbar">
+        <a href="index.html" class="auth-topbar__brand">
+            <img src="./assets/logo.png" alt="AgendaPets" width="32" height="32">
+            <span>AgendaPets</span>
+        </a>
+        <a href="index.html" class="auth-topbar__back">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Volver al inicio
+        </a>
+    </header>
 
-    <div class="roles" id="roles">
-        <a href="#admin" aria-disabled="false"> Admin</a>
-        <a href="#cliente" class=""> Cliente</a>
-    </div>
+    <main class="auth-studio">
+        <div class="auth-studio__card">
+            <!-- Left Brand Panel (Deep Pine) -->
+            <aside class="auth-studio__brand">
+                <div>
+                    <span class="auth-studio__eyebrow"><b></b>AGENDAPETS · SOFTWARE B2B</span>
+                    <h1 class="auth-studio__title">
+                        Tu peluquería en orden, <em>sin cuadernos</em>.
+                    </h1>
+                    <ul class="auth-studio__list">
+                        <li><i class="bi bi-check2" aria-hidden="true"></i>Agenda en línea 24/7 para tus clientes</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i>Catálogo de servicios y horarios propios</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i>Confirmación automática al correo</li>
+                    </ul>
+                </div>
+                <span class="auth-studio__status">
+                    <i aria-hidden="true"></i>
+                    Plataforma en la nube
+                </span>
+            </aside>
 
-    <section class="cliente" id="cliente">
-        <div>
-            <h1> Iniciar sesión <br> en tu cuenta </h1>
-            <div class="correo" id="correo">
-                <label for="clienteCorreo" class="form-label">Correo</label>
-                <input type="email" class="form-control" id="clienteCorreo" placeholder="name@example.com">
+            <!-- Right Form Panel (Pure White) -->
+            <div class="auth-studio__panel">
+                <!-- LOGIN VIEW -->
+                <div id="login-view">
+                    <div class="roles" id="roles" role="tablist" aria-label="Tipo de cuenta">
+                        <a href="#admin" class="active" aria-disabled="false">Peluquería</a>
+                        <a href="#cliente">Dueño de mascota</a>
+                    </div>
+
+                    <section class="admin" id="admin" style="display: block;">
+                        <h2>Entra a tu panel</h2>
+                        <p class="auth-studio__sub">Administra servicios, horarios y las reservas del día.</p>
+                        <p class="login-hint">Demo: admin@agendapets.com · Admin123</p>
+
+                        <div class="correo">
+                            <label for="adminCorreo" class="form-label">Correo del negocio</label>
+                            <input type="email" class="form-control" id="adminCorreo" placeholder="admin@agendapets.com">
+                        </div>
+
+                        <div class="contrasenna">
+                            <label for="adminPassword">Contraseña</label>
+                            <div class="auth-pass-wrap">
+                                <input type="password" class="form-control" id="adminPassword" placeholder="Tu contraseña">
+                                <button type="button" class="auth-pass-toggle" data-toggle-pass="adminPassword" aria-label="Mostrar contraseña">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="botonIniciarAdmin">Entrar al panel</button>
+                    </section>
+
+                    <section class="cliente" id="cliente" style="display: none;">
+                        <h2>Acceso para dueños</h2>
+                        <p class="auth-studio__sub">Consulta tus citas, retoma borradores o agenda una nueva visita.</p>
+
+                        <div class="correo" id="correo">
+                            <label for="clienteCorreo" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="clienteCorreo" placeholder="tu@correo.com">
+                        </div>
+
+                        <div class="contrasenna" id="contrasenna">
+                            <label for="clientePassword">Contraseña</label>
+                            <div class="auth-pass-wrap">
+                                <input type="password" class="form-control" id="clientePassword" placeholder="Tu contraseña">
+                                <button type="button" class="auth-pass-toggle" data-toggle-pass="clientePassword" aria-label="Mostrar contraseña">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="botonIniciar">Iniciar sesión</button>
+                    </section>
+
+                    <p class="auth-switch-footer">
+                        ¿Aún no usas AgendaPets?
+                        <button type="button" class="auth-switch-link" data-mode="register">Empieza gratis</button>
+                    </p>
+                </div>
+
+                <!-- REGISTER VIEW (Direct B2B Onboarding for "Empieza gratis") -->
+                <section class="registro-panel" id="registro-panel" hidden>
+                    <h2>Crea tu cuenta gratis</h2>
+                    <p class="auth-studio__sub">Configura tu peluquería en minutos, sin instalaciones ni tarjeta.</p>
+
+                    <div class="correo">
+                        <label for="regNombre" class="form-label">Nombre o peluquería</label>
+                        <input type="text" class="form-control" id="regNombre" placeholder="Ej. Peluquería Huellas">
+                    </div>
+
+                    <div class="correo">
+                        <label for="regCorreo" class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="regCorreo" placeholder="tu@peluqueria.com">
+                    </div>
+
+                    <div class="contrasenna">
+                        <label for="regPassword">Contraseña</label>
+                        <div class="auth-pass-wrap">
+                            <input type="password" class="form-control" id="regPassword" placeholder="Mínimo 6 caracteres">
+                            <button type="button" class="auth-pass-toggle" data-toggle-pass="regPassword" aria-label="Mostrar contraseña">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="contrasenna">
+                        <label for="regConfirm">Confirmar contraseña</label>
+                        <input type="password" class="form-control" id="regConfirm" placeholder="Repite tu contraseña">
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="botonRegistrar">
+                        Crear cuenta gratis
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </button>
+
+                    <p class="auth-switch-footer">
+                        ¿Ya tienes cuenta?
+                        <button type="button" class="auth-switch-link" data-mode="login">Inicia sesión</button>
+                    </p>
+                </section>
             </div>
-            <div class="contrasenna" id="contrasenna">
-                <label for="clientePassword">Contraseña</label>
-                <input type="password" class="form-control" id="clientePassword" placeholder="Contraseña">
-            </div>
-            <button type="submit" class="btn btn-primary mb-3" id="botonIniciar">Iniciar sesión</button>
         </div>
-    </section>
-
-
-    <section class="admin" id="admin">
-        <div>
-            <h1> Panel <br> Administrador </h1>
-            <p class="login-hint">Demo: admin@agendapets.com · Admin123</p>
-            <div class="correo">
-                <label for="adminCorreo" class="form-label">Correo</label>
-                <input type="email" class="form-control" id="adminCorreo" placeholder="name@example.com">
-            </div>
-            <div class="contrasenna">
-                <label for="adminPassword">Contraseña</label>
-                <input type="password" class="form-control" id="adminPassword" placeholder="Contraseña">
-            </div>
-            <button type="submit" class="btn btn-primary mb-3" id="botonIniciarAdmin">Iniciar sesión</button>
-        </div>
-    </section>
-
-
-
-
-    <div class="background-shapes" aria-hidden="true">
-
-        <img class="bg-shape bg-leaf leaf1" src="./assets/contactanos/hoja.svg" alt="">
-
-        <img class="bg-shape bg-leaf leaf2" src="./assets/contactanos/hoja2.svg" alt="">
-
-        <img class="bg-shape bg-paw paw1" src="./assets/contactanos/huella.svg" alt="">
-
-        <img class="bg-shape bg-paw paw2" src="./assets/contactanos/huella.svg" alt="">
-
-        <img class="bg-shape bg-heart heart1" src="./assets/contactanos/corazon.svg" alt="">
-
-        <img class="bg-shape bg-heart heart2" src="./assets/contactanos/corazon.svg" alt="">
-
-    </div>
-
-
-
     </main>
 
-    <!-- INCLUYE FOOTER:  -->
     <div id="footer-container"></div>
-
-
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
@@ -101,10 +165,72 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="./js/config.js"></script>
     <script src="./js/api.js"></script>
-    <script src="./js/auth.js"></script>
-    <script src="./js/iniciarSesion.js"></script>
-    <script src="./js/nav-footer.js" defer></script>
+    <script src="./js/auth.js?v=7"></script>
+    <script src="./js/iniciarSesion.js?v=7"></script>
+    <script src="./js/nav-footer.js?v=5" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const loginView = document.getElementById("login-view");
+            const regPanel = document.getElementById("registro-panel");
 
+            const setMode = (mode, syncUrl = false) => {
+                const isReg = mode === "register";
+                if (loginView) loginView.hidden = isReg;
+                if (regPanel) regPanel.hidden = !isReg;
+                if (!isReg) {
+                    document.querySelector('#roles a[href="#admin"]')?.click();
+                }
+                if (syncUrl && window.history?.replaceState) {
+                    const url = isReg ? `${location.pathname}?mode=register` : location.pathname;
+                    history.replaceState(null, "", url);
+                }
+            };
+
+            document.querySelectorAll("[data-mode]").forEach((b) => {
+                b.addEventListener("click", () => setMode(b.dataset.mode, true));
+            });
+
+            const params = new URLSearchParams(location.search);
+            if (params.get("mode") === "register") {
+                setMode("register");
+            } else if (params.get("role") === "cliente") {
+                document.querySelector('#roles a[href="#cliente"]')?.click();
+            } else {
+                document.querySelector('#roles a[href="#admin"]')?.click();
+            }
+
+            document.querySelectorAll("[data-toggle-pass]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const input = document.getElementById(btn.dataset.togglePass);
+                    if (!input) return;
+                    const show = input.type === "password";
+                    input.type = show ? "text" : "password";
+                    btn.innerHTML = `<i class="bi bi-${show ? "eye-slash" : "eye"}" aria-hidden="true"></i>`;
+                });
+            });
+
+            document.getElementById("botonRegistrar")?.addEventListener("click", async () => {
+                const nombre = document.getElementById("regNombre").value.trim();
+                const correo = document.getElementById("regCorreo").value.trim();
+                const pass = document.getElementById("regPassword").value;
+                const confirm = document.getElementById("regConfirm").value;
+
+                if (nombre.length < 2 || !correo.includes("@") || pass.length < 6 || pass !== confirm) {
+                    Swal.fire({ title: "Revisa tus datos", text: "Completa nombre, correo válido y contraseñas iguales (mín. 6 caracteres).", icon: "warning", confirmButtonColor: "#1E6B52" });
+                    return;
+                }
+                try {
+                    if (window.AgendaApi?.registrar) {
+                        await AgendaApi.registrar({ nombre, correo, password: pass });
+                    }
+                    await Swal.fire({ title: "Cuenta creada", text: "Ya puedes iniciar sesión en AgendaPets.", icon: "success", confirmButtonColor: "#1E6B52" });
+                    setMode("login");
+                } catch (err) {
+                    Swal.fire({ title: "No se pudo registrar", text: err.message || "Inténtalo de nuevo.", icon: "error", confirmButtonColor: "#1E6B52" });
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>

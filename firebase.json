@@ -1,0 +1,24 @@
+{
+  "hosting": [
+    {
+      "target": "agendapets",
+      "public": "apps/client",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**",
+        "**/vercel.json"
+      ]
+    },
+    {
+      "target": "agenda-pets",
+      "public": "apps/client",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**",
+        "**/vercel.json"
+      ]
+    }
+  ]
+}
