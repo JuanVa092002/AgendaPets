@@ -1,412 +1,936 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="AgendaPets — Reserva citas de peluquería canina en Bogotá en segundos. Confirmación inmediata, cancelación gratis y atención profesional.">
-    <title>Inicio | AgendaPets — Reserva citas para tu mascota</title>
-   <link rel="icon" type="image/png" href="./assets/logo.png">
+        content="AgendaPets — Software de reservas y gestión para peluquerías de mascotas en Colombia. Menos llamadas, agenda en línea 24/7 y control total de tu negocio.">
+    <title>AgendaPets — Software para peluquerías de mascotas en Colombia</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Original+Surfer&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"  rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> 
-    <link rel="stylesheet"   href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300..600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/pages/home.page.css">
     <link rel="stylesheet" href="css/components/navbar.css">
-    <link rel="stylesheet" href="css/components/promo.css">
     <link rel="stylesheet" href="css/components/auth.css">
     <link rel="stylesheet" href="css/components/footer.css">
-    <link rel="stylesheet" href="css/pages/citas.page.css">
-
-
+    <link rel="stylesheet" href="css/pages/landing.css">
 </head>
 
-<body class="home-page">
+<body class="lp">
 
-    <!-- TRAE NAVBAR -->
     <div id="navbar-container"></div>
 
+    <main id="contenido-principal" class="lp-main">
 
-    <main id="contenido-principal">
-        <!-- Hero: valor + CTA principal (above the fold) -->
-        <section class="home-hero" aria-labelledby="hero-heading">
-            <div class="home-hero__bg" aria-hidden="true"></div>
-            <div class="home-container">
-                <div class="home-hero__grid">
-                    <div class="home-reveal">
-                        <div class="home-eyebrow">
-                            <span class="home-eyebrow__dot" aria-hidden="true"></span>
-                            #1 en cuidado de mascotas en Colombia
-                        </div>
-                        <h1 class="home-display" id="hero-heading">
-                            Agenda la cita <em>perfecta</em> para tu mascota
+        <!-- 1. HERO (Marco brand redondeado + Canvas vivo + Block-wipe + Ticket) -->
+        <section class="lp-hero lp-s--paper" id="inicio" aria-labelledby="hero-heading">
+            <div class="lp-hero__frame">
+                <canvas class="lp-flow" id="lp-flow-hero" aria-hidden="true"></canvas>
+                <div class="lp-rails lp-rails--light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+                <div class="lp-wrap lp-hero__grid">
+                    <div class="lp-hero__copy">
+                        <span class="lp-eyebrow lp-eyebrow--light"><b></b>AGENDAPETS · SOFTWARE PARA PELUQUERÍAS DE MASCOTAS EN COLOMBIA</span>
+                        <h1 class="lp-h1" id="hero-heading" data-br>
+                            <span class="br-line"><span class="br-text">Tu peluquería, sin cuadernos.</span></span>
+                            <span class="br-line"><span class="br-text">Tus clientes, <em>agendando</em></span></span>
+                            <span class="br-line"><span class="br-text">en segundos.</span></span>
                         </h1>
-                        <p class="home-lead">
-                            Reserva en segundos. Peluquería canina profesional en Bogotá — con amor, sin estrés ni
-                            llamadas interminables.
+                        <p class="lp-lead" data-reveal style="--d: 260ms">
+                            El sistema que reemplaza el papel y los chats sin fin. Tus clientes reservan en línea 24/7 con confirmación al correo, mientras tú controlas agenda, catálogo y mascotas desde un solo panel.
                         </p>
-                        <div class="home-actions" id="reservar">
-                            <a href="reservar.html" class="home-btn home-btn--primary">
-                                Reservar ahora
+                        <div class="lp-actions" data-reveal style="--d: 360ms">
+                            <a href="iniciarSesion.html?mode=register" class="lp-btn lp-btn--light">
+                                Empieza gratis
                                 <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </a>
-                            <a href="#" class="home-btn home-btn--ghost">Ver mis citas</a>
+                            <a href="#demo-reserva" class="lp-btn lp-btn--line-light">Ver demo de reserva</a>
                         </div>
-                        <ul class="home-trust" aria-label="Beneficios de reservar">
-                            <li><i class="bi bi-check-lg" aria-hidden="true"></i> Confirmación inmediata</li>
-                            <li><i class="bi bi-check-lg" aria-hidden="true"></i> Cancelación gratis</li>
-                            <li><i class="bi bi-check-lg" aria-hidden="true"></i> Aviso por correo</li>
+                        <p class="lp-hero__trust" data-reveal style="--d: 440ms">
+                            <span><i class="bi bi-check2" aria-hidden="true"></i>Sin instalaciones</span>
+                            <span><i class="bi bi-check2" aria-hidden="true"></i>Listo en minutos</span>
+                            <span><i class="bi bi-check2" aria-hidden="true"></i>Pensado para Colombia</span>
+                        </p>
+                    </div>
+
+                    <div class="lp-hero__side">
+                        <aside class="lp-demo" id="demo-reserva" aria-labelledby="demo-titulo">
+                            <p class="lp-demo__eyebrow">DEMO · DATOS DE EJEMPLO</p>
+                            <h2 id="demo-titulo">Una cita para Luna</h2>
+                            <div id="demo-controles" hidden>
+                                <label for="demo-servicio">Servicio</label>
+                                <select id="demo-servicio">
+                                    <option data-price="45000" data-duration="45">Baño y secado</option>
+                                    <option data-price="65000" data-duration="75">Baño y corte</option>
+                                    <option data-price="95000" data-duration="90">Spa completo</option>
+                                </select>
+                                <fieldset>
+                                    <legend>Jueves · Elige un turno</legend>
+                                    <div class="lp-demo__slots">
+                                        <label><input type="radio" name="demo-hora" value="9:30 a. m." checked><span>9:30 a. m.</span></label>
+                                        <label><input type="radio" name="demo-hora" value="11:00 a. m."><span>11:00 a. m.</span></label>
+                                        <label><input type="radio" name="demo-hora" value="3:00 p. m."><span>3:00 p. m.</span></label>
+                                    </div>
+                                </fieldset>
+                                <p class="lp-demo__summary" id="demo-resumen" aria-live="polite"></p>
+                                <button type="button" id="demo-confirmar" aria-controls="demo-agenda" aria-expanded="false">Ver cita en la agenda</button>
+                                <div class="lp-demo__agenda" id="demo-agenda" hidden>
+                                    <strong>Agenda de la peluquería</strong>
+                                    <p id="demo-cita" role="status"></p>
+                                </div>
+                            </div>
+                            <noscript><p>Ejemplo de reserva: Luna · Baño y secado · Jueves a las 9:30 a. m.</p></noscript>
+                        </aside>
+                    </div>
+
+                    <!-- Interactive 4-Tab Product Showcase Stage (Holded + Calendly + ClickUp Pattern) -->
+                    <div class="lp-stage" id="lp-hero-stage" aria-label="Vista interactiva del producto AgendaPets">
+                        <div class="lp-stage__tabs" role="tablist" aria-label="Módulos de AgendaPets">
+                            <button type="button" class="lp-stage__tab is-active" role="tab" aria-selected="true" data-stage-tab="0">
+                                <span class="lp-mono">01</span> Reserva guiada
+                                <span class="lp-stage__bar" aria-hidden="true"></span>
+                            </button>
+                            <button type="button" class="lp-stage__tab" role="tab" aria-selected="false" data-stage-tab="1">
+                                <span class="lp-mono">02</span> Perfil de mascota
+                                <span class="lp-stage__bar" aria-hidden="true"></span>
+                            </button>
+                            <button type="button" class="lp-stage__tab" role="tab" aria-selected="false" data-stage-tab="2">
+                                <span class="lp-mono">03</span> Borrador seguro
+                                <span class="lp-stage__bar" aria-hidden="true"></span>
+                            </button>
+                            <button type="button" class="lp-stage__tab" role="tab" aria-selected="false" data-stage-tab="3">
+                                <span class="lp-mono">04</span> Panel peluquería
+                                <span class="lp-stage__bar" aria-hidden="true"></span>
+                            </button>
+                        </div>
+
+                        <div class="lp-stage__panes">
+                            <div class="lp-stage__pane is-active" data-stage-pane="0">
+                                <div class="lp-stage__info">
+                                    <span class="lp-mono lp-stage__kicker">PASO 03 DE 04 · DISPONIBILIDAD</span>
+                                    <h3>Horarios reales sin llamadas</h3>
+                                    <p>El dueño elige el turno disponible directamente desde el calendario de la peluquería.</p>
+                                </div>
+                                <div class="lp-stage__ui">
+                                    <div class="lp-mock__steps">
+                                        <span>01 Servicio</span><span>02 Mascota</span><span class="is-on">03 Fecha</span><span>04 Confirmar</span>
+                                    </div>
+                                    <div class="lp-mock__slots">
+                                        <span>09:30 AM</span><span>11:00 AM</span><span class="is-picked">03:00 PM</span>
+                                        <span>04:15 PM</span><span>05:00 PM</span><span>05:45 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lp-stage__pane" data-stage-pane="1">
+                                <div class="lp-stage__info">
+                                    <span class="lp-mono lp-stage__kicker">HISTORIAL POR MASCOTA</span>
+                                    <h3>Cada detalle guardado para la siguiente visita</h3>
+                                    <p>Raza, tamaño y notas de sensibilidad siempre visibles para quien atiende a tu mascota.</p>
+                                </div>
+                                <div class="lp-stage__ui">
+                                    <div class="lp-mock__pet">
+                                        <span class="lp-mock__avatar">LU</span>
+                                        <div>
+                                            <strong>Luna · Poodle · Mediano</strong>
+                                            <span class="lp-mock__sub">Última visita: Baño + Corte</span>
+                                        </div>
+                                    </div>
+                                    <div class="lp-mock__tags">
+                                        <span>Piel sensible</span>
+                                        <span>Secado a baja temperatura</span>
+                                        <span>Corte tijera</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lp-stage__pane" data-stage-pane="2">
+                                <div class="lp-stage__info">
+                                    <span class="lp-mono lp-stage__kicker">BORRADOR AUTOMÁTICO</span>
+                                    <h3>Si te interrumpen, no pierdes tu avance</h3>
+                                    <p>El borrador queda respaldado automáticamente en tu cuenta hasta que confirmes.</p>
+                                </div>
+                                <div class="lp-stage__ui">
+                                    <div class="lp-mock__toast">
+                                        <i class="bi bi-bookmark-check" aria-hidden="true"></i>
+                                        <span>Borrador guardado automáticamente</span>
+                                    </div>
+                                    <div class="lp-mock__state">
+                                        <span class="lp-chip lp-chip--amber">BORRADOR</span>
+                                        <svg class="lp-state-arrow" viewBox="0 0 64 16" width="64" height="16" aria-hidden="true">
+                                            <path d="M2 8 L58 8 M52 3 L59 8 L52 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                        <span class="lp-chip lp-chip--glow">CONFIRMADA</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lp-stage__pane" data-stage-pane="3">
+                                <div class="lp-stage__info">
+                                    <span class="lp-mono lp-stage__kicker">PARA TU PELUQUERÍA</span>
+                                    <h3>Tu peluquería organizada en un solo panel</h3>
+                                    <p>Catálogo editable, horarios configurables y todas las citas del día en vivo.</p>
+                                </div>
+                                <div class="lp-stage__ui">
+                                    <div class="lp-dash__row"><span class="lp-mono">09:30</span><strong>Luna</strong><span>Baño + Corte</span><em class="lp-chip lp-chip--glow">Confirmada</em></div>
+                                    <div class="lp-dash__row"><span class="lp-mono">14:00</span><strong>Romeo</strong><span>Baño y uñas</span><em class="lp-chip lp-chip--amber">Borrador</em></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Franja de Impacto -->
+            <div class="lp-impact">
+                <div class="lp-rails" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="lp-wrap lp-impact__grid">
+                    <div class="lp-impact__label">
+                        <span class="lp-eyebrow"><b></b>EL IMPACTO</span>
+                    </div>
+                    <article class="lp-impact__cell">
+                        <span class="lp-mono lp-idx">01</span>
+                        <h2 class="lp-impact__title">Agenda abierta 24/7</h2>
+                        <p class="lp-impact__desc">Reserva cuando quieras, sin depender del horario de atención telefónica.</p>
+                    </article>
+                    <article class="lp-impact__cell">
+                        <span class="lp-mono lp-idx">02</span>
+                        <h2 class="lp-impact__title">Confirmación inmediata</h2>
+                        <p class="lp-impact__desc">El resumen de tu cita llega a tu correo apenas terminas.</p>
+                    </article>
+                    <article class="lp-impact__cell">
+                        <span class="lp-mono lp-idx">03</span>
+                        <h2 class="lp-impact__title">Nada se pierde</h2>
+                        <p class="lp-impact__desc">Si te interrumpen, tu reserva queda guardada como borrador.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MARQUEE DE SERVICIOS -->
+        <section class="lp-marquee-band lp-s--paper" aria-label="Cuidados disponibles">
+            <div class="lp-rails" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="lp-wrap lp-marquee-band__grid">
+                <div class="lp-marquee-band__label">
+                    <span class="lp-mono lp-kicker">CUIDADOS</span>
+                </div>
+                <div class="lp-marquee-band__track-wrap">
+                    <div class="lp-marquee">
+                        <ul class="lp-marquee__track">
+                            <li>Agenda en línea</li><li aria-hidden="true">·</li>
+                            <li>Catálogo editable</li><li aria-hidden="true">·</li>
+                            <li>Historial de mascotas</li><li aria-hidden="true">·</li>
+                            <li>Borradores automáticos</li><li aria-hidden="true">·</li>
+                            <li>Confirmación al correo</li><li aria-hidden="true">·</li>
+                            <li>Horarios flexibles</li><li aria-hidden="true">·</li>
+                            <li>Panel del negocio</li><li aria-hidden="true">·</li>
+                            <li>Roles de acceso</li><li aria-hidden="true">·</li>
+                        </ul>
+                        <ul class="lp-marquee__track" aria-hidden="true">
+                            <li>Agenda en línea</li><li>·</li>
+                            <li>Catálogo editable</li><li>·</li>
+                            <li>Historial de mascotas</li><li>·</li>
+                            <li>Borradores automáticos</li><li>·</li>
+                            <li>Confirmación al correo</li><li>·</li>
+                            <li>Horarios flexibles</li><li>·</li>
+                            <li>Panel del negocio</li><li>·</li>
+                            <li>Roles de acceso</li><li>·</li>
                         </ul>
                     </div>
-                    <div class="home-hero__visual home-reveal">
-                        <div class="home-hero__glow" aria-hidden="true"></div>
-                        <img src="https://images.unsplash.com/photo-1745130179738-e9a8eafaf989?q=80&w=1160&auto=format&fit=crop"
-                            alt="Perro feliz disfrutando al aire libre" class="home-hero__frame" width="580"
-                            height="680" fetchpriority="high">
-                        <div class="home-float home-float--rating" role="status" aria-label="Calificación 4.9 de 5">
-                            <i class="bi bi-star-fill" aria-hidden="true"></i>
-                            <div>
-                                <strong>4.9 / 5</strong>
-                                <span>280 reseñas verificadas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2B. TRANSFORMACIÓN SCROLL-SCRUBBED (ClickUp + Konfío Pattern) -->
+        <section class="lp-scrub lp-s--paper" id="transformacion" aria-labelledby="transform-heading">
+            <div class="lp-scrub__sticky">
+                <div class="lp-rails" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="lp-wrap lp-scrub__grid">
+                    <div class="lp-scrub__copy">
+                        <span class="lp-eyebrow"><b></b>LA TRANSFORMACIÓN</span>
+                        <h2 class="lp-h2" id="transform-heading">
+                            De cuadernos y chats perdidos a <em>tu peluquería en orden</em>.
+                        </h2>
+                        <ol class="lp-scrub__steps">
+                            <li class="lp-scrub__step is-active" data-scrub-step="0">
+                                <span class="lp-mono">01</span>
+                                <div>
+                                    <strong>Adiós a esperar respuesta</strong>
+                                    <span>Eliges horario sin depender del teléfono o chats sin leer.</span>
+                                </div>
+                            </li>
+                            <li class="lp-scrub__step" data-scrub-step="1">
+                                <span class="lp-mono">02</span>
+                                <div>
+                                    <strong>Cada mascota con su historial</strong>
+                                    <span>Sus cuidados y notas quedan listos para la próxima visita.</span>
+                                </div>
+                            </li>
+                            <li class="lp-scrub__step" data-scrub-step="2">
+                                <span class="lp-mono">03</span>
+                                <div>
+                                    <strong>Confirmación en tu correo</strong>
+                                    <span>Resumen claro al instante y cancelación gratuita desde Mis citas.</span>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="lp-scrub__visual">
+                        <div class="lp-scrub__frame">
+                            <!-- Base Layer (Before) -->
+                            <div class="lp-scrub__layer lp-scrub__layer--base">
+                                <span class="lp-mono lp-scrub__badge">ANTES · AGENDA MANUAL</span>
+                                <div class="lp-scrub__chaos">
+                                    <div class="lp-chaos-card"><i class="bi bi-telephone-x" aria-hidden="true"></i><span>3 llamadas sin contestar</span></div>
+                                    <div class="lp-chaos-card"><i class="bi bi-journal-text" aria-hidden="true"></i><span>Cita anotada en papel</span></div>
+                                    <div class="lp-chaos-card"><i class="bi bi-question-circle" aria-hidden="true"></i><span>¿Qué corte le hicieron la vez pasada?</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Reveal Layer (After: Bottom-up Clip-Path Wipe) -->
+                            <div class="lp-scrub__layer lp-scrub__reveal">
+                                <span class="lp-mono lp-scrub__badge lp-scrub__badge--glow">AHORA · AGENDAPETS</span>
+                                <div class="lp-scrub__clean">
+                                    <div class="lp-clean-card">
+                                        <span class="lp-chip lp-chip--glow">CONFIRMADA</span>
+                                        <strong>Luna · Baño + Corte</strong>
+                                        <span class="lp-mono">Jueves · 3:00 PM · Correo enviado</span>
+                                    </div>
+                                    <svg class="lp-scrub__svg" viewBox="0 0 260 60" aria-hidden="true">
+                                        <path d="M 10 10 L 130 10 L 130 50 L 250 50" fill="none" stroke="#7FD8A6" stroke-width="2" />
+                                    </svg>
+                                    <div class="lp-clean-card lp-clean-card--sub">
+                                        <span>Perfil sincronizado · Borrador protegido</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="home-float home-float--appointment">
-                            <i class="bi bi-check-lg" aria-hidden="true"></i>
-                            <div>
-                                <strong>Cita confirmada</strong>
-                                <span>Luna — Hoy, 3:00 PM</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROBLEMA / SOLUCIÓN -->
+        <section class="lp-s lp-s--paper" id="problema" aria-labelledby="problema-heading">
+            <div class="lp-rails" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="lp-wrap">
+                <div class="lp-split-head">
+                    <div class="lp-split-head__main">
+                        <span class="lp-eyebrow"><b></b>EL PROBLEMA</span>
+                        <h2 class="lp-h2" id="problema-heading" data-br>
+                            <span class="br-line"><span class="br-text">Operar una peluquería de mascotas</span></span>
+                            <span class="br-line"><span class="br-text">en papel <em>te cuesta clientes</em> cada semana.</span></span>
+                        </h2>
+                    </div>
+                    <p class="lp-split-head__aside" data-reveal>
+                        Llamadas que no contestan, precios que se conocen al llegar y estilos de corte que nadie anotó. Cada visita empieza desde cero.
+                    </p>
+                </div>
+
+                <div class="lp-compare">
+                    <div class="lp-compare__card lp-compare__card--old">
+                        <span class="lp-mono lp-compare__tag">Sin AgendaPets</span>
+                        <div class="lp-vmq">
+                            <ul class="lp-vmq__track lp-vmq__track--down">
+                                <li class="lp-vmq__pill">Llamadas sin respuesta</li>
+                                <li class="lp-vmq__pill">Precios que conoces al llegar</li>
+                                <li class="lp-vmq__pill">Esperas en recepción</li>
+                                <li class="lp-vmq__pill">El corte favorito nadie lo recuerda</li>
+                                <li class="lp-vmq__pill">Reprogramar por chat</li>
+                                <li class="lp-vmq__pill">Agenda en papel</li>
+                            </ul>
+                            <ul class="lp-vmq__track lp-vmq__track--down" aria-hidden="true">
+                                <li class="lp-vmq__pill">Llamadas sin respuesta</li>
+                                <li class="lp-vmq__pill">Precios que conoces al llegar</li>
+                                <li class="lp-vmq__pill">Esperas en recepción</li>
+                                <li class="lp-vmq__pill">El corte favorito nadie lo recuerda</li>
+                                <li class="lp-vmq__pill">Reprogramar por chat</li>
+                                <li class="lp-vmq__pill">Agenda en papel</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="lp-compare__card lp-compare__card--new">
+                        <span class="lp-mono lp-compare__tag lp-compare__tag--light">Con AgendaPets</span>
+                        <div class="lp-vmq">
+                            <ul class="lp-vmq__track lp-vmq__track--up">
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Reserva en línea en minutos</li>
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Servicios y duración claros</li>
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Confirmación por correo</li>
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Perfil y notas de tu peludo</li>
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Cancelación sin costo</li>
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Borrador guardado si te interrumpen</li>
+                            </ul>
+                            <ul class="lp-vmq__track lp-vmq__track--up" aria-hidden="true">
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Reserva en línea en minutos</li>
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Servicios y duración claros</li>
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Confirmación por correo</li>
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Perfil y notas de tu peludo</li>
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Cancelación sin costo</li>
+                                <li class="lp-vmq__pill lp-vmq__pill--dark"><i class="bi bi-check2" aria-hidden="true"></i>Borrador guardado si te interrumpen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PLATAFORMA (Superficie Ink + Nav Sticky + 4 Mocks de Producto) -->
+        <section class="lp-s lp-s--ink" id="plataforma" aria-labelledby="plataforma-heading">
+            <div class="lp-rails lp-rails--light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="lp-wrap lp-platform__grid">
+                <div class="lp-pin">
+                    <span class="lp-eyebrow lp-eyebrow--light"><b></b>LA PLATAFORMA</span>
+                    <h2 class="lp-h2 lp-h2--light" id="plataforma-heading" data-br>
+                        <span class="br-line"><span class="br-text">Todo el ciclo de una visita,</span></span>
+                        <span class="br-line"><span class="br-text"><em>en un solo lugar</em>.</span></span>
+                    </h2>
+                    <ol class="lp-pin__nav" aria-label="Capacidades de la plataforma">
+                        <li><button type="button" class="lp-pin__btn is-active" data-target="1"><span class="lp-mono">01</span>Reserva guiada</button></li>
+                        <li><button type="button" class="lp-pin__btn" data-target="2"><span class="lp-mono">02</span>Perfil de mascota</button></li>
+                        <li><button type="button" class="lp-pin__btn" data-target="3"><span class="lp-mono">03</span>Borradores inteligentes</button></li>
+                        <li><button type="button" class="lp-pin__btn" data-target="4"><span class="lp-mono">04</span>Confirmación y seguimiento</button></li>
+                    </ol>
+                </div>
+
+                <div class="lp-features">
+                    <article class="lp-feature" data-feature="1">
+                        <span class="lp-mono lp-feature__idx">01 · RESERVA GUIADA</span>
+                        <h3 class="lp-feature__title">Reserva guiada</h3>
+                        <p class="lp-feature__desc">Cuatro pasos claros: servicio, mascota, fecha y confirmación. Sin formularios eternos.</p>
+                        <div class="lp-mock">
+                            <div class="lp-mock__steps">
+                                <span>01 Servicio</span><span>02 Mascota</span><span class="is-on">03 Fecha</span><span>04 Confirmar</span>
+                            </div>
+                            <div class="lp-mock__slots">
+                                <span>09:30 AM</span><span>11:00 AM</span><span class="is-picked">03:00 PM</span>
+                                <span>04:15 PM</span><span>05:00 PM</span><span>05:45 PM</span>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+                    </article>
 
-
-
-        <!-- Social proof: métricas de confianza -->
-        <section class="home-stats">
-            
-            <div class="home-container">
-
-                <div class="home-stats__grid">
-
-                    <div class="home-stats__item">
-                        <div class="home-stats__icon">
-                            <img src="./assets/icons/perro.png" alt="">
-                        </div>
-
-                        <div>
-                            <p class="home-stats__value">+500</p>
-                            <p class="home-stats__label">Mascotas atendidas</p>
-                            <span>Con amor y dedicación</span>
-                        </div>
-                    </div>
-
-                    <div class="home-stats__item">
-                        <div class="home-stats__icon">
-                            <img src="./assets/icons/star.png" alt="">
-                        </div>
-
-                        <div>
-                            <p class="home-stats__value">4.9</p>
-                            <p class="home-stats__label">Calificación</p>
-                            <span>Basado en 280 reseñas</span>
-                        </div>
-                    </div>
-
-                    <div class="home-stats__item">
-                        <div class="home-stats__icon">
-                            <img src="./assets/icons/happy.png" alt="">
-                        </div>
-
-                        <div>
-                            <p class="home-stats__value">5 años</p>
-                            <p class="home-stats__label">Experiencia</p>
-                            <span>Cuidando a tu mejor amigo</span>
-                        </div>
-                    </div>
-
-                    <div class="home-stats__item">
-                        <div class="home-stats__icon">
-                            <img src="./assets/icons/time.png" alt="">
-                        </div>
-
-                        <div>
-                            <p class="home-stats__value">2 h</p>
-                            <p class="home-stats__label">Respuesta máx.</p>
-                            <span>Respondemos rápido</span>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-        <div id="promo"></div>
-
-
-        <!-- Servicios: progressive disclosure por tarjeta -->
-        <section class="home-services home-section" id="servicios" aria-labelledby="services-heading">
-            <div class="home-container">
-                <header class="home-section-header home-section-header--center home-reveal">
-                    <h2 class="home-display" id="services-heading">Nuestros servicios</h2>
-                    <p>Elige lo que tu peludo necesita hoy. Precios claros, sin sorpresas.</p>
-                </header>
-                <div class="home-services__grid home-services__grid--five">
-                    <article class="home-service home-reveal">
-                        <div class="home-service__icon" aria-hidden="true"><i class="bi bi-droplet"></i></div>
-                        <h3 class="home-service__title">Baño y Secado</h3>
-                        <p class="home-service__text">Shampoo especial, acondicionador y secado profesional para un
-                            pelaje suave y saludable.</p>
-                        <div class="home-service__footer">
-                            <a href="reservar.html" class="home-service__btn">Reservar</a>
+                    <article class="lp-feature" data-feature="2">
+                        <span class="lp-mono lp-feature__idx">02 · PERFIL DE MASCOTA</span>
+                        <h3 class="lp-feature__title">Perfil de mascota</h3>
+                        <p class="lp-feature__desc">Raza, tamaño y notas de cuidado guardadas para que cada visita empiece donde terminó la anterior.</p>
+                        <div class="lp-mock">
+                            <div class="lp-mock__pet">
+                                <span class="lp-mock__avatar">LU</span>
+                                <div>
+                                    <strong>Luna · Poodle · Mediano</strong>
+                                    <span class="lp-mock__sub">Última visita: Baño + Corte</span>
+                                </div>
+                            </div>
+                            <div class="lp-mock__tags">
+                                <span>Piel sensible</span>
+                                <span>Secado a baja temperatura</span>
+                            </div>
                         </div>
                     </article>
-                    <article class="home-service home-reveal">
-                        <div class="home-service__icon" aria-hidden="true"><i class="bi bi-scissors"></i></div>
-                        <h3 class="home-service__title">Corte de Pelo</h3>
-                        <p class="home-service__text">Corte personalizado según raza, estilo y comodidad de tu mascota.
+
+                    <article class="lp-feature" data-feature="3">
+                        <span class="lp-mono lp-feature__idx">03 · BORRADORES INTELIGENTES</span>
+                        <h3 class="lp-feature__title">Borradores inteligentes</h3>
+                        <p class="lp-feature__desc">Si cierras la pestaña a mitad de camino, tu reserva queda guardada como borrador y puedes retomarla.</p>
+                        <div class="lp-mock">
+                            <div class="lp-mock__toast">
+                                <i class="bi bi-bookmark-check" aria-hidden="true"></i>
+                                <span>Borrador guardado automáticamente</span>
+                            </div>
+                            <div class="lp-mock__state">
+                                <span class="lp-chip lp-chip--amber">BORRADOR</span>
+                                <svg class="lp-state-arrow" viewBox="0 0 64 16" width="64" height="16" aria-hidden="true">
+                                    <path d="M2 8 L58 8 M52 3 L59 8 L52 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span class="lp-chip lp-chip--glow">CONFIRMADA</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="lp-feature" data-feature="4">
+                        <span class="lp-mono lp-feature__idx">04 · CONFIRMACIÓN Y SEGUIMIENTO</span>
+                        <h3 class="lp-feature__title">Confirmación y seguimiento</h3>
+                        <p class="lp-feature__desc">Recibes la confirmación en tu correo y consultas o cancelas tus citas desde Mis citas.</p>
+                        <div class="lp-mock">
+                            <div class="lp-mock__mail">
+                                <div class="lp-mock__mail-head">Asunto: Tu cita en AgendaPets está confirmada</div>
+                                <div class="lp-mock__kv"><span>Servicio</span><strong>Baño + Corte</strong></div>
+                                <div class="lp-mock__kv"><span>Mascota</span><strong>Luna</strong></div>
+                                <div class="lp-mock__kv"><span>Fecha</span><strong>Jueves · 3:00 PM</strong></div>
+                                <a href="citas-usuario.html" class="lp-mock__link">Ver mis citas</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ECOSISTEMA VIVO (Why Yuno Isometric Stack + Energy Beams + Lit Cells) -->
+        <section class="lp-s lp-s--paper" id="ecosistema" aria-labelledby="ecosistema-heading">
+            <div class="lp-rails" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="lp-wrap">
+                <div class="lp-eco__grid">
+                    <div class="lp-eco__diagram">
+                        <svg viewBox="0 0 960 560" fill="none" xmlns="http://www.w3.org/2000/svg" class="lp-iso-svg" role="img" aria-label="Diagrama del ecosistema conectado de AgendaPets">
+                            <defs>
+                                <filter id="lp-glow" x="-60%" y="-60%" width="220%" height="220%">
+                                    <feGaussianBlur stdDeviation="4" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                                <linearGradient id="lp-brand-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#1E4D3A" />
+                                    <stop offset="50%" stop-color="#2F6E52" />
+                                    <stop offset="100%" stop-color="#1E4D3A" />
+                                </linearGradient>
+                                <pattern id="lp-iso-grid" width="60" height="34.64" patternUnits="userSpaceOnUse">
+                                    <path d="M 0 17.32 L 30 0 L 60 17.32 L 30 34.64 Z" fill="none" stroke="rgba(12,13,11,0.05)" stroke-width="1" />
+                                </pattern>
+                                <path id="c1" d="M 190 135 L 315 207 L 395 253" />
+                                <path id="c2" d="M 165 280 L 305 280 L 385 280" />
+                                <path id="c3" d="M 190 425 L 315 353 L 395 307" />
+                                <path id="c4" d="M 770 135 L 645 207 L 565 253" />
+                                <path id="c5" d="M 795 280 L 655 280 L 575 280" />
+                                <path id="c6" d="M 770 425 L 645 353 L 565 307" />
+                            </defs>
+
+                            <!-- Isometric Floor Grid -->
+                            <rect width="960" height="560" fill="url(#lp-iso-grid)" />
+
+                            <!-- 8 Lit Cells on the Floor -->
+                            <g class="lp-lit-group">
+                                <polygon class="lit-cell" points="270,173 300,156 330,173 300,190" />
+                                <polygon class="lit-cell" points="630,173 660,156 690,173 660,190" />
+                                <polygon class="lit-cell" points="240,346 270,329 300,346 270,363" />
+                                <polygon class="lit-cell" points="660,346 690,329 720,346 690,363" />
+                                <polygon class="lit-cell" points="450,121 480,104 510,121 480,138" />
+                                <polygon class="lit-cell" points="450,433 480,416 510,433 480,450" />
+                                <polygon class="lit-cell" points="330,277 360,260 390,277 360,294" />
+                                <polygon class="lit-cell" points="570,277 600,260 630,277 600,294" />
+                            </g>
+
+                            <!-- Orthogonal Connectors -->
+                            <g stroke="rgba(12,13,11,0.18)" stroke-width="1">
+                                <use href="#c1" /><use href="#c2" /><use href="#c3" />
+                                <use href="#c4" /><use href="#c5" /><use href="#c6" />
+                            </g>
+
+                            <!-- Dashed Pulse Overlays -->
+                            <g class="lp-dash-beams" fill="none" stroke="#2F6E52" stroke-width="1.5">
+                                <use href="#c1" /><use href="#c2" /><use href="#c3" />
+                                <use href="#c4" /><use href="#c5" /><use href="#c6" />
+                            </g>
+
+                            <!-- Traveling Glowing Light Dots -->
+                            <circle r="3.5" fill="#2F6E52" filter="url(#lp-glow)"><animateMotion dur="2.8s" begin="0s" repeatCount="indefinite"><mpath href="#c1" /></animateMotion></circle>
+                            <circle r="3.5" fill="#2F6E52" filter="url(#lp-glow)"><animateMotion dur="3.4s" begin="0.6s" repeatCount="indefinite"><mpath href="#c2" /></animateMotion></circle>
+                            <circle r="3.5" fill="#2F6E52" filter="url(#lp-glow)"><animateMotion dur="3.0s" begin="1.1s" repeatCount="indefinite"><mpath href="#c3" /></animateMotion></circle>
+                            <circle r="3.5" fill="#2F6E52" filter="url(#lp-glow)"><animateMotion dur="3.2s" begin="0.3s" repeatCount="indefinite"><mpath href="#c4" /></animateMotion></circle>
+                            <circle r="3.5" fill="#2F6E52" filter="url(#lp-glow)"><animateMotion dur="4.0s" begin="1.4s" repeatCount="indefinite"><mpath href="#c5" /></animateMotion></circle>
+                            <circle r="3.5" fill="#2F6E52" filter="url(#lp-glow)"><animateMotion dur="3.6s" begin="0.9s" repeatCount="indefinite"><mpath href="#c6" /></animateMotion></circle>
+
+                            <!-- Center Isometric 3-Layer Breathing Cylinder -->
+                            <g class="lp-iso-layer lp-iso-layer--bottom">
+                                <path d="M 380 305 L 380 330 A 100 50 0 0 0 580 330 L 580 305 Z" fill="#F1EFE9" stroke="rgba(12,13,11,0.14)" />
+                                <ellipse cx="480" cy="305" rx="100" ry="50" fill="#FFFFFF" stroke="rgba(12,13,11,0.14)" />
+                            </g>
+                            <g class="lp-iso-layer lp-iso-layer--mid">
+                                <path d="M 380 265 L 380 295 A 100 50 0 0 0 580 295 L 580 265 Z" fill="url(#lp-brand-grad)" />
+                                <ellipse cx="480" cy="265" rx="100" ry="50" fill="#2F6E52" />
+                            </g>
+                            <g class="lp-iso-layer lp-iso-layer--top">
+                                <path d="M 380 225 L 380 245 A 100 50 0 0 0 580 245 L 580 225 Z" fill="#F1EFE9" stroke="rgba(12,13,11,0.14)" />
+                                <ellipse cx="480" cy="225" rx="100" ry="50" fill="#FFFFFF" stroke="rgba(12,13,11,0.16)" />
+                                <!-- 5x5 Brand Dot Matrix -->
+                                <g fill="#1E4D3A">
+                                    <circle cx="464" cy="215" r="2.5" /><circle cx="472" cy="211" r="2.5" /><circle cx="480" cy="207" r="2.5" /><circle cx="488" cy="211" r="2.5" /><circle cx="496" cy="215" r="2.5" />
+                                    <circle cx="456" cy="221" r="2.5" /><circle cx="464" cy="225" r="2.5" /><circle cx="480" cy="221" r="3" /><circle cx="496" cy="225" r="2.5" /><circle cx="504" cy="221" r="2.5" />
+                                    <circle cx="468" cy="233" r="2.5" /><circle cx="480" cy="237" r="3" /><circle cx="492" cy="233" r="2.5" />
+                                </g>
+                            </g>
+
+                            <!-- 6 Isometric Satellite Nodes -->
+                            <g class="lp-iso-node">
+                                <title>Reservas: flujo en 4 pasos y borradores</title>
+                                <polygon points="130,115 190,85 250,115 190,145" fill="#FFFFFF" stroke="rgba(12,13,11,0.14)" />
+                                <polygon points="130,115 190,145 190,165 130,135" fill="#F1EFE9" stroke="rgba(12,13,11,0.12)" />
+                                <polygon points="190,145 250,115 250,135 190,165" fill="#E7E4DC" stroke="rgba(12,13,11,0.12)" />
+                                <text x="190" y="119" text-anchor="middle" fill="#0C0D0B" font-family="Geist Mono, monospace" font-size="11">RESERVAS</text>
+                            </g>
+
+                            <g class="lp-iso-node">
+                                <title>Catálogo: servicios y duración configurables</title>
+                                <polygon points="85,260 145,230 205,260 145,290" fill="#FFFFFF" stroke="rgba(12,13,11,0.14)" />
+                                <polygon points="85,260 145,290 145,310 85,280" fill="#F1EFE9" stroke="rgba(12,13,11,0.12)" />
+                                <polygon points="145,290 205,260 205,280 145,310" fill="#E7E4DC" stroke="rgba(12,13,11,0.12)" />
+                                <text x="145" y="264" text-anchor="middle" fill="#0C0D0B" font-family="Geist Mono, monospace" font-size="11">CATÁLOGO</text>
+                            </g>
+
+                            <g class="lp-iso-node">
+                                <title>Mascotas: perfil y notas de cuidado</title>
+                                <polygon points="130,405 190,375 250,405 190,435" fill="#FFFFFF" stroke="rgba(12,13,11,0.14)" />
+                                <polygon points="130,405 190,435 190,455 130,425" fill="#1E4D3A" />
+                                <polygon points="190,435 250,405 250,425 190,455" fill="#2F6E52" />
+                                <text x="190" y="409" text-anchor="middle" fill="#0C0D0B" font-family="Geist Mono, monospace" font-size="11">MASCOTAS</text>
+                            </g>
+
+                            <g class="lp-iso-node">
+                                <title>Horarios: disponibilidad definida por la peluquería</title>
+                                <polygon points="710,115 770,85 830,115 770,145" fill="#FFFFFF" stroke="rgba(12,13,11,0.14)" />
+                                <polygon points="710,115 770,145 770,165 710,135" fill="#F1EFE9" stroke="rgba(12,13,11,0.12)" />
+                                <polygon points="770,145 830,115 830,135 770,165" fill="#E7E4DC" stroke="rgba(12,13,11,0.12)" />
+                                <text x="770" y="119" text-anchor="middle" fill="#0C0D0B" font-family="Geist Mono, monospace" font-size="11">HORARIOS</text>
+                            </g>
+
+                            <g class="lp-iso-node">
+                                <title>Correo: confirmación inmediata al reservar</title>
+                                <polygon points="755,260 815,230 875,260 815,290" fill="#FFFFFF" stroke="rgba(12,13,11,0.14)" />
+                                <polygon points="755,260 815,290 815,310 755,280" fill="#1E4D3A" />
+                                <polygon points="815,290 875,260 875,280 815,310" fill="#2F6E52" />
+                                <text x="815" y="264" text-anchor="middle" fill="#0C0D0B" font-family="Geist Mono, monospace" font-size="11">CORREO</text>
+                            </g>
+
+                            <g class="lp-iso-node">
+                                <title>Panel del negocio: control de agenda y servicios</title>
+                                <polygon points="710,405 770,375 830,405 770,435" fill="#FFFFFF" stroke="rgba(12,13,11,0.14)" />
+                                <polygon points="710,405 770,435 770,455 710,425" fill="#F1EFE9" stroke="rgba(12,13,11,0.12)" />
+                                <polygon points="770,435 830,405 830,425 770,455" fill="#E7E4DC" stroke="rgba(12,13,11,0.12)" />
+                                <text x="770" y="409" text-anchor="middle" fill="#0C0D0B" font-family="Geist Mono, monospace" font-size="11">PANEL NEGOCIO</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="lp-eco__copy">
+                        <span class="lp-eyebrow"><b></b>POR QUÉ AGENDAPETS</span>
+                        <h3 class="lp-h3" id="ecosistema-heading">Un sistema conectado detrás de cada cita.</h3>
+                        <p class="lp-eco__desc">
+                            Disponibilidad, catálogo de servicios, perfiles de mascota y confirmaciones trabajan juntos para que la peluquería y tú vean lo mismo, al mismo tiempo.
                         </p>
-                        <div class="home-service__footer">
-                            <a href="reservar.html" class="home-service__btn">Reservar</a>
-                        </div>
-                    </article>
-                    <article class="home-service home-service--featured home-reveal">
-                        <span class="home-service__badge">Más popular</span>
-                        <div class="home-service__icon" aria-hidden="true"><i class="bi bi-stars"></i></div>
-                        <h3 class="home-service__title">Baño + Corte</h3>
-                        <p class="home-service__text">El combo favorito: baño, secado y corte profesional en una sola
-                            visita.</p>
-                        <div class="home-service__footer">
-                            <a href="reservar.html" class="home-service__btn">Reservar</a>
-                        </div>
-                    </article>
-                    <article class="home-service home-reveal">
-                        <div class="home-service__icon" aria-hidden="true"><i class="bi bi-heart"></i></div>
-                        <h3 class="home-service__title">Spa Completo</h3>
-                        <p class="home-service__text">Baño, corte, mascarilla, aromaterapia y accesorios para mimar a tu
-                            peludo.</p>
-                        <div class="home-service__footer">
-                            <a href="reservar.html" class="home-service__btn">Reservar</a>
-                        </div>
-                    </article>
-                    <article class="home-service home-reveal">
-                        <div class="home-service__icon" aria-hidden="true"><i class="bi bi-award"></i></div>
-                        <h3 class="home-service__title">Corte de Uñas</h3>
-                        <p class="home-service__text">Limado y corte seguro para mayor comodidad y bienestar.</p>
-                        <div class="home-service__footer">
-                            <a href="reservar.html" class="home-service__btn">Reservar</a>
-                        </div>
-                    </article>
+                    </div>
+                </div>
+
+                <!-- 4 Fact Cells -->
+                <div class="lp-facts">
+                    <div class="lp-fact"><span class="lp-mono lp-fact__k">Roles</span><strong class="lp-fact__v">Dueños y peluquerías</strong></div>
+                    <div class="lp-fact"><span class="lp-mono lp-fact__k">Estados de reserva</span><strong class="lp-fact__v">Borrador → Confirmada</strong></div>
+                    <div class="lp-fact"><span class="lp-mono lp-fact__k">Acceso</span><strong class="lp-fact__v">Cuenta segura con inicio de sesión</strong></div>
+                    <div class="lp-fact"><span class="lp-mono lp-fact__k">Disponibilidad</span><strong class="lp-fact__v">Horarios definidos por la peluquería</strong></div>
                 </div>
             </div>
         </section>
 
-        <!-- Proceso: reducir fricción cognitiva (3 pasos) -->
-        <section class="home-process home-section" id="como-funciona" aria-labelledby="process-heading">
-            <div class="home-container">
-                <header class="home-section-header home-section-header--center home-reveal">
-                    <h2 class="home-display" id="process-heading">¿Cómo funciona?</h2>
-                    <p>Tres pasos. Menos de dos minutos. Sin complicaciones.</p>
-                </header>
-                <div class="home-process__grid">
-                    <article class="home-step home-reveal">
-                        <span class="home-step__eyebrow">Paso 1</span>
-                        <div class="home-step__icon-wrap" aria-hidden="true">
-                            <i class="bi bi-grid"></i>
-                        </div>
-                        <h3 class="home-step__title">Elige el servicio</h3>
-                        <p class="home-step__text">Selecciona el baño, corte o spa que necesita tu mascota.</p>
-                    </article>
-                    <article class="home-step home-reveal">
-                        <span class="home-step__eyebrow">Paso 2</span>
-                        <div class="home-step__icon-wrap" aria-hidden="true">
-                            <i class="bi bi-calendar-check"></i>
-                        </div>
-                        <h3 class="home-step__title">Ingresa tus datos</h3>
-                        <p class="home-step__text">Nombre de tu mascota, tamaño y datos de contacto. Nada más.</p>
-                    </article>
-                    <article class="home-step home-reveal">
-                        <span class="home-step__eyebrow">Paso 3</span>
-                        <div class="home-step__icon-wrap" aria-hidden="true">
-                            <i class="bi bi-envelope-check"></i>
-                        </div>
-                        <h3 class="home-step__title">¡Listo!</h3>
-                        <p class="home-step__text">Recibirás un correo con la confirmación y los detalles de tu cita.
-                        </p>
-                    </article>
+        <!-- 6. PARA CADA NEGOCIO (Superficie Brand + Acordeón Horizontal Glass) -->
+        <section class="lp-s lp-s--brand" id="peludos" aria-labelledby="peludos-heading">
+            <div class="lp-rails lp-rails--light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="lp-wrap">
+                <div class="lp-section-head">
+                    <span class="lp-eyebrow lp-eyebrow--light"><b></b>PARA CADA NEGOCIO</span>
+                    <h2 class="lp-h2 lp-h2--light" id="peludos-heading" data-br>
+                        <span class="br-line"><span class="br-text">Pensado para cada tipo de</span></span>
+                        <span class="br-line"><span class="br-text">peluquería y cuidado.</span></span>
+                    </h2>
                 </div>
-            </div>
-        </section>
 
-        <!-- Testimonios -->
-        <section class="home-testimonials home-section" id="testimonios" aria-labelledby="testimonios-heading">
+                <div class="lp-acc" role="region" aria-label="Tipos de negocio compatibles">
+                    <div class="lp-acc__item is-open">
+                        <button type="button" class="lp-acc__trigger" aria-expanded="true">
+                            <span class="lp-mono lp-acc__num">01</span>
+                            <span class="lp-acc__label">Peluquerías independientes</span>
+                        </button>
+                        <div class="lp-acc__body">
+                            <span class="lp-mono lp-acc__tag">01 · PELUQUERÍAS INDEPENDIENTES</span>
+                            <h3 class="lp-acc__title">Peluquerías independientes</h3>
+                            <p class="lp-acc__desc">Deja de contestar WhatsApp mientras bañas o cortas. Tus clientes agendan solos 24/7.</p>
+                            <p class="lp-acc__rec">Incluye: <strong>Agenda en línea + catálogo propio</strong></p>
+                            <a href="iniciarSesion.html?mode=register" class="lp-acc__cta">Probar para mi negocio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
 
-               <div class="background-shapes" aria-hidden="true">
-            <img class="bg-shape bg-leaf leaf1" src="./assets/contactanos/hoja.svg" alt="">
-            <img class="bg-shape bg-leaf leaf2" src="./assets/contactanos/hoja2.svg" alt="">
-            <img class="bg-shape bg-paw paw1" src="./assets/contactanos/huella.svg" alt="">
-            <img class="bg-shape bg-paw paw2" src="./assets/contactanos/huella.svg" alt="">
-            <img class="bg-shape bg-heart heart1" src="./assets/contactanos/corazon.svg" alt="">
-            <img class="bg-shape bg-heart heart2" src="./assets/contactanos/corazon.svg" alt="">
-        </div>
+                    <div class="lp-acc__item">
+                        <button type="button" class="lp-acc__trigger" aria-expanded="false">
+                            <span class="lp-mono lp-acc__num">02</span>
+                            <span class="lp-acc__label">Estética canina</span>
+                        </button>
+                        <div class="lp-acc__body">
+                            <span class="lp-mono lp-acc__tag">02 · ESTÉTICA CANINA</span>
+                            <h3 class="lp-acc__title">Estética canina</h3>
+                            <p class="lp-acc__desc">Guarda notas de corte, tamaño y sensibilidad de cada mascota para repetir resultados perfectos.</p>
+                            <p class="lp-acc__rec">Incluye: <strong>Historial por mascota</strong></p>
+                            <a href="iniciarSesion.html?mode=register" class="lp-acc__cta">Probar para mi negocio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
 
-            <div class="home-container">
-                <header class="home-section-header home-section-header--center home-reveal">
-                    <p class="home-section-kicker">Voces de la comunidad</p>
-                    <h2 class="home-display" id="testimonios-heading">Personas que confían en nosotros</h2>
-                    <p>Historias reales de quienes ya reservan el cuidado de su peludo con AgendaPets.</p>
-                </header>
-            </div>
-        <div id="carouselExampleDark" class="carousel carousel-dark slide" data-bs-ride="carousel" data-bs-interval="8000">
-            <div class="carousel-indicators">
-                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active"
-                    aria-current="true" aria-label="Slide 1"></button>
-                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1"
-                    aria-label="Slide 2"></button>
-                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2"
-                    aria-label="Slide 3"></button>
-                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="3"
-                    aria-label="Slide 4"></button>
-                <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="4"
-                    aria-label="Slide 5"></button>
-            </div>
-            <div class="carousel-inner">
-                <div class="carousel-item active" data-bs-interval="8000">
-                    <div class="home-proof__stars" aria-hidden="true">★★★★★</div>
-                    <p class="home-proof__quote">
-                        "Reservé en menos de un minuto y al día siguiente ya tenía confirmación. Luna salió feliz y
-                        el pelaje increíble."
-                    </p>
-                    <footer class="home-proof__author">
-                        <div class="home-proof__avatar" aria-hidden="true">MC</div>
-                        <div>
-                            <p class="home-proof__name">María Camila R.</p>
-                            <p class="home-proof__meta">Dueña de Luna 🐶· Chapinero</p>
+                    <div class="lp-acc__item">
+                        <button type="button" class="lp-acc__trigger" aria-expanded="false">
+                            <span class="lp-mono lp-acc__num">03</span>
+                            <span class="lp-acc__label">Veterinarias con baño</span>
+                        </button>
+                        <div class="lp-acc__body">
+                            <span class="lp-mono lp-acc__tag">03 · VETERINARIAS CON BAÑO</span>
+                            <h3 class="lp-acc__title">Veterinarias con baño</h3>
+                            <p class="lp-acc__desc">Separa el área de peluquería de la consulta clínica con horarios y servicios dedicados.</p>
+                            <p class="lp-acc__rec">Incluye: <strong>Horarios y equipo por rol</strong></p>
+                            <a href="iniciarSesion.html?mode=register" class="lp-acc__cta">Probar para mi negocio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
                         </div>
-                    </footer>
-                </div>
-                <div class="carousel-item" data-bs-interval="8000">
-                    <div class="home-proof__stars" aria-hidden="true">★★★★★</div>
-                    <p class="home-proof__quote">
-                        "Reservar en Agenda Pets fue muy facil y atendieron excelente a mi gatito Romeo."
-                    </p>
-                    <footer class="home-proof__author">
-                        <div class="home-proof__avatar" aria-hidden="true">ET</div>
-                        <div>
-                            <p class="home-proof__name">Estefany Trujillo</p>
-                            <p class="home-proof__meta">Dueña de Romeo 😺· Fontibrons</p>
-                        </div>
-                    </footer>
-                </div>
-                <div class="carousel-item">
-                    <div class="home-proof__stars" aria-hidden="true">★★★★★</div>
-                    <p class="home-proof__quote">
-                        “Me encantó el servicio. Todo fue rápido,sencillo y mi perrito quedó hermoso.”
-                    </p>
-                    <footer class="home-proof__author">
-                        <div class="home-proof__avatar" aria-hidden="true">JL</div>
-                        <div>
-                            <p class="home-proof__name">Juan López</p>
-                            <p class="home-proof__meta">Dueño de Max 🐶· Teusaquillo</p>
-                        </div>
-                    </footer>
-                </div>
-                <div class="carousel-item">
-                    <div class="home-proof__stars" aria-hidden="true">★★★★★</div>
-                    <p class="home-proof__quote">
-                        "Antes me demoraba mucho buscando dónde llevar a Toby. Ahora puedo reservar su cita rápidamente
-                        y recibir la confirmación sin complicaciones."
-                    </p>
-                    <footer class="home-proof__author">
-                        <div class="home-proof__avatar" aria-hidden="true">AC</div>
-                        <div>
-                            <p class="home-proof__name">Andrés Cepeda</p>
-                            <p class="home-proof__meta">Dueño de Toby 🐶 · La Candelaria</p>
-                        </div>
-                    </footer>
-                </div>
-                <div class="carousel-item">
-                    <div class="home-proof__stars" aria-hidden="true">★★★★★</div>
-                    <p class="home-proof__quote">
-                        "La atención fue excelente y trataron a mi gatita con muchísimo cuidado. Me gustó poder
-                        encontrar todo en un solo lugar."
-                    </p>
-                    <footer class="home-proof__author">
-                        <div class="home-proof__avatar" aria-hidden="true">AM</div>
-                        <div>
-                            <p class="home-proof__name">Alejandra Manjarres</p>
-                            <p class="home-proof__meta">Dueña de Nala 🐱 · Chapinero</p>
-                        </div>
-                    </footer>
-                </div>
-            </div>
+                    </div>
 
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark"
-                data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark"
-                data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
-        </div>
-        </section>
-
-        <!-- CTA final: peak-end rule -->
-        <section class="home-cta" aria-labelledby="cta-heading">
-            <div class="home-container">
-                <div class="home-cta__panel home-reveal">
-                    <div class="home-cta__split">
-                        <div class="home-cta__photo">
-                            <img src="./assets/img/anthony-duran-xypTOFe_hqc-unsplash.jpg"
-                                alt="Perro feliz en la peluquería" class="home-cta__img">
+                    <div class="lp-acc__item">
+                        <button type="button" class="lp-acc__trigger" aria-expanded="false">
+                            <span class="lp-mono lp-acc__num">04</span>
+                            <span class="lp-acc__label">Spa de mascotas</span>
+                        </button>
+                        <div class="lp-acc__body">
+                            <span class="lp-mono lp-acc__tag">04 · SPA DE MASCOTAS</span>
+                            <h3 class="lp-acc__title">Spa de mascotas</h3>
+                            <p class="lp-acc__desc">Muestra tus servicios especiales con duración clara y evita cruces de citas en cabina.</p>
+                            <p class="lp-acc__rec">Incluye: <strong>Confirmación inmediata al correo</strong></p>
+                            <a href="iniciarSesion.html?mode=register" class="lp-acc__cta">Probar para mi negocio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
                         </div>
-                        <div class="home-cta__info">
-                            <h2 class="home-cta__title" id="cta-heading">¿Tu peludo necesita una cita?</h2>
-                            <p class="home-cta__text">Reserva ahora y recibe confirmación inmediata en tu correo. Sin
-                                llamadas, sin esperas.</p>
-                            <a href="reservar.html" class="home-btn home-btn--inverse">
-                                Reservar mi cita
-                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                            </a>
+                    </div>
+
+                    <div class="lp-acc__item">
+                        <button type="button" class="lp-acc__trigger" aria-expanded="false">
+                            <span class="lp-mono lp-acc__num">05</span>
+                            <span class="lp-acc__label">Peluquería a domicilio</span>
+                        </button>
+                        <div class="lp-acc__body">
+                            <span class="lp-mono lp-acc__tag">05 · PELUQUERÍA A DOMICILIO</span>
+                            <h3 class="lp-acc__title">Peluquería a domicilio</h3>
+                            <p class="lp-acc__desc">Organiza tus turnos del día desde el celular y evita reservas perdidas si el cliente se distrae.</p>
+                            <p class="lp-acc__rec">Incluye: <strong>Borradores automáticos</strong></p>
+                            <a href="iniciarSesion.html?mode=register" class="lp-acc__cta">Probar para mi negocio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- 7. PARA PELUQUERÍAS (Superficie Ink + Dashboard Mock Vivo) -->
+        <section class="lp-s lp-s--ink" id="negocios" aria-labelledby="negocios-heading">
+            <div class="lp-rails lp-rails--light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="lp-wrap lp-b2b__grid">
+                <div class="lp-b2b__copy">
+                    <span class="lp-eyebrow lp-eyebrow--light"><b></b>PARA PELUQUERÍAS</span>
+                    <h2 class="lp-h2 lp-h2--light" id="negocios-heading" data-br>
+                        <span class="br-line"><span class="br-text">Deja la agenda de papel.</span></span>
+                        <span class="br-line"><span class="br-text"><em>Opera tu peluquería</em></span></span>
+                        <span class="br-line"><span class="br-text">desde un panel.</span></span>
+                    </h2>
+                    <ul class="lp-b2b__list">
+                        <li><i class="bi bi-check2" aria-hidden="true"></i>Catálogo de servicios editable</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i>Todas las reservas en un solo lugar</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i>Horarios e información del negocio configurables</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i>Acceso por rol para tu equipo</li>
+                    </ul>
+                    <a href="iniciarSesion.html?mode=register" class="lp-btn lp-btn--light">
+                        Acceso peluquería
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
 
-  <a href="https://wa.me" class="whatsapp-3d" target="_blank" rel="noopener noreferrer">
-  <!-- Icono de WhatsApp en SVG -->
-  <svg viewBox="0 0 448 512" width="32" height="32">
-    <path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
-  </svg>
-</a>
+                <div class="lp-b2b__dash" aria-label="Vista previa del panel administrativo">
+                    <aside class="lp-dash__side" aria-hidden="true">
+                        <span class="is-on"><i class="bi bi-grid"></i></span>
+                        <span><i class="bi bi-calendar3"></i></span>
+                        <span><i class="bi bi-scissors"></i></span>
+                        <span><i class="bi bi-shop"></i></span>
+                    </aside>
+                    <div class="lp-dash__main">
+                        <div class="lp-dash__head">
+                            <span class="lp-mono">HOY · AGENDA</span>
+                            <span class="lp-ping" aria-hidden="true"><i></i></span>
+                        </div>
+                        <div class="lp-dash__rows" id="lp-dash-rows">
+                            <div class="lp-dash__row"><span class="lp-mono">09:30</span><strong>Luna</strong><span>Baño + Corte</span><em class="lp-chip lp-chip--glow">Confirmada</em></div>
+                            <div class="lp-dash__row"><span class="lp-mono">11:00</span><strong>Toby</strong><span>Spa completo</span><em class="lp-chip lp-chip--glow">Confirmada</em></div>
+                            <div class="lp-dash__row"><span class="lp-mono">14:00</span><strong>Romeo</strong><span>Baño y uñas</span><em class="lp-chip lp-chip--amber">Borrador</em></div>
+                            <div class="lp-dash__row"><span class="lp-mono">15:30</span><strong>Max</strong><span>Corte por raza</span><em class="lp-chip lp-chip--muted">Completada</em></div>
+                            <div class="lp-dash__row"><span class="lp-mono">17:00</span><strong>Nala</strong><span>Baño terapéutico</span><em class="lp-chip lp-chip--glow">Confirmada</em></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. HISTORIAS -->
+        <section class="lp-s lp-s--paper" id="historias" aria-labelledby="historias-heading">
+            <div class="lp-rails" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="lp-wrap">
+                <div class="lp-section-head">
+                    <span class="lp-eyebrow"><b></b>HISTORIAS</span>
+                    <h2 class="lp-h2" id="historias-heading" data-br>
+                        <span class="br-line"><span class="br-text">Familias que ya agendan sin llamar.</span></span>
+                    </h2>
+                </div>
+
+                <div class="lp-stories">
+                    <article class="lp-story">
+                        <div class="lp-story__top"><span>MC</span></div>
+                        <div class="lp-story__body">
+                            <div class="lp-story__stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                            <blockquote class="lp-story__quote">
+                                “Reservé en menos de un minuto y al día siguiente ya tenía confirmación. Luna salió feliz y el pelaje increíble.”
+                            </blockquote>
+                            <footer class="lp-story__foot">
+                                <strong>María Camila R.</strong>
+                                <span>Dueña de Luna · Chapinero</span>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <article class="lp-story">
+                        <div class="lp-story__top"><span>ET</span></div>
+                        <div class="lp-story__body">
+                            <div class="lp-story__stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                            <blockquote class="lp-story__quote">
+                                “Reservar en AgendaPets fue muy fácil y atendieron excelente a mi gatito Romeo.”
+                            </blockquote>
+                            <footer class="lp-story__foot">
+                                <strong>Estefany Trujillo</strong>
+                                <span>Dueña de Romeo · Fontibón</span>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <article class="lp-story">
+                        <div class="lp-story__top"><span>AC</span></div>
+                        <div class="lp-story__body">
+                            <div class="lp-story__stars" aria-label="5 de 5 estrellas">★★★★★</div>
+                            <blockquote class="lp-story__quote">
+                                “Antes me demoraba mucho buscando dónde llevar a Toby. Ahora puedo reservar su cita rápidamente y recibir la confirmación sin complicaciones.”
+                            </blockquote>
+                            <footer class="lp-story__foot">
+                                <strong>Andrés Cepeda</strong>
+                                <span>Dueño de Toby · La Candelaria</span>
+                            </footer>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8B. SIN LETRA PEQUEÑA (Holded Risk-Reversal Pattern) -->
+        <section class="lp-s lp-s--paper lp-guarantees-section" id="garantias" aria-labelledby="garantias-heading">
+            <div class="lp-rails" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="lp-wrap">
+                <div class="lp-section-head">
+                    <span class="lp-eyebrow"><b></b>SIN LETRA PEQUEÑA</span>
+                    <h2 class="lp-h2" id="garantias-heading">Claridad desde el primer clic.</h2>
+                </div>
+                <div class="lp-guarantees__grid">
+                    <article class="lp-guarantee">
+                        <i class="bi bi-laptop" aria-hidden="true"></i>
+                        <h3>Sin instalaciones</h3>
+                        <p>Funciona en la nube desde cualquier computador o celular sin instalar programas.</p>
+                    </article>
+                    <article class="lp-guarantee">
+                        <i class="bi bi-bookmark-check" aria-hidden="true"></i>
+                        <h3>Borrador protegido</h3>
+                        <p>Si tu cliente sale antes de terminar, su avance queda guardado para retomarlo luego.</p>
+                    </article>
+                    <article class="lp-guarantee">
+                        <i class="bi bi-sliders" aria-hidden="true"></i>
+                        <h3>Catálogo a tu medida</h3>
+                        <p>Configura tus propios servicios, tiempos, horarios e información del negocio.</p>
+                    </article>
+                    <article class="lp-guarantee">
+                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                        <h3>Hecho para Colombia</h3>
+                        <p>Diseñado para la operación real de peluquerías y veterinarias en nuestro país.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FAQ -->
+        <section class="lp-s lp-s--paper lp-faq-section" id="preguntas" aria-labelledby="faq-heading">
+            <div class="lp-rails" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="lp-wrap lp-faq__grid">
+                <div class="lp-faq__head">
+                    <span class="lp-eyebrow"><b></b>PREGUNTAS</span>
+                    <h3 class="lp-h3" id="faq-heading">Preguntas frecuentes</h3>
+                    <a href="contacto.html" class="lp-faq__contact">¿Otra duda? Contáctanos <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="lp-faq__list">
+                    <details class="lp-faq__item">
+                        <summary><span>¿Necesito crear una cuenta para reservar?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+                        <p>Sí, inicias sesión en segundos para guardar los datos de tus mascotas, ver tus citas y recibir confirmación por correo.</p>
+                    </details>
+                    <details class="lp-faq__item">
+                        <summary><span>¿Puedo cancelar o reprogramar mi cita?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+                        <p>Sí. Desde la sección Mis citas puedes gestionar o cancelar tu reserva sin costo.</p>
+                    </details>
+                    <details class="lp-faq__item">
+                        <summary><span>¿Qué pasa si no termino la reserva?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+                        <p>Tu avance queda guardado como borrador para que lo retomes cuando quieras sin volver a empezar.</p>
+                    </details>
+                    <details class="lp-faq__item">
+                        <summary><span>¿Cómo sé que mi cita quedó confirmada?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+                        <p>Apenas confirmas en el último paso, enviamos un correo con los detalles y el estado cambia a Confirmada en tu cuenta.</p>
+                    </details>
+                    <details class="lp-faq__item">
+                        <summary><span>¿Atienden gatos?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+                        <p>Sí. Contamos con espacios calmados y tiempos adaptados especialmente para felinos.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. CTA FINAL (Marco brand redondeado + Canvas suave + Block-wipe) -->
+        <section class="lp-cta-wrap lp-s--paper" aria-labelledby="cta-heading">
+            <div class="lp-hero__frame lp-cta__frame">
+                <canvas class="lp-flow lp-flow--soft" id="lp-flow-cta" aria-hidden="true"></canvas>
+                <div class="lp-rails lp-rails--light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="lp-wrap lp-cta__inner">
+                    <h2 class="lp-cta__title" id="cta-heading" data-br>
+                        <span class="br-line"><span class="br-text">Lleva tu peluquería</span></span>
+                        <span class="br-line"><span class="br-text">a otro nivel, <em>sin papel</em>.</span></span>
+                    </h2>
+                    <div class="lp-actions">
+                        <a href="iniciarSesion.html?mode=register" class="lp-btn lp-btn--light">
+                            Empieza gratis
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="#demo-reserva" class="lp-btn lp-btn--line-light">
+                            Ver demo de reserva
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </main>
 
+    <!-- Floating Bottom Conversion Dock (Holded Pattern) -->
+    <div class="lp-dock" id="lp-dock" aria-label="Acceso rápido">
+        <span class="lp-dock__brand lp-mono">AgendaPets · Software para peluquerías</span>
+        <div class="lp-dock__actions">
+            <a href="#demo-reserva" class="lp-dock__sec">Ver demo</a>
+            <a href="iniciarSesion.html?mode=register" class="lp-dock__cta">Empieza gratis <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="lp-dock__wsp" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+        </div>
+    </div>
 
-    <!-- INCLUYE EL FOOTER -->
     <div id="footer-container"></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"  crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="js/home.js"></script>
     <script src="./js/config.js"></script>
     <script src="./js/api.js"></script>
-    <script src="./js/auth.js"></script>
-    <script src="./js/promo.js" defer></script>
-    <script src="./js/mi-info.js"></script>
-    <script src="./js/nav-footer.js" defer></script>
+    <script src="./js/auth.js?v=6"></script>
+    <script src="./js/mi-info.js?v=4"></script>
+    <script src="./js/nav-footer.js?v=5" defer></script>
+    <script src="./js/landing.js" defer></script>
 </body>
 
 </html>

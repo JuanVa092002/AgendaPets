@@ -28,4 +28,21 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
+
+  // Product Showcase Tabs (<50ms Doherty Threshold)
+  const tabs = document.querySelectorAll("[data-showcase-tab]");
+  const panes = document.querySelectorAll("[data-showcase-pane]");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.showcaseTab;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      panes.forEach((p) => {
+        p.classList.toggle("is-active", p.dataset.showcasePane === target);
+      });
+    });
+  });
 });

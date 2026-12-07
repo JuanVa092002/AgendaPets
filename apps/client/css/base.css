@@ -2,12 +2,38 @@ html {
   overflow-x: clip;
 }
 
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
 body {
-  background-color: var(--ap-cream);
-  color: var(--ap-dark-green);
-  font-family: "Montserrat", sans-serif;
+  background-color: var(--ds-bg-canvas);
+  color: var(--ds-ink-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   padding-top: 80px;
   overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ds-accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media (max-width: 767.98px) {

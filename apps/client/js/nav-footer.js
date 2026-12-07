@@ -17,11 +17,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     const tareas = [];
 
     if (document.getElementById("navbar-container")) {
-        tareas.push(cargarComponente("navbar-container", "./components/navbar.html"));
+        tareas.push(cargarComponente("navbar-container", "./components/navbar.html?v=4"));
     }
 
     if (document.getElementById("footer-container")) {
-        tareas.push(cargarComponente("footer-container", "./components/footer.html"));
+        tareas.push(cargarComponente("footer-container", "./components/footer.html?v=4"));
     }
 
     await Promise.all(tareas);

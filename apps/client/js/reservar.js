@@ -6,7 +6,7 @@ const DIAS=["LUN","MAR","MIÉ","JUE","VIE","SÁB"];
 const DIA_NOM=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 const MESES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const $=id=>document.getElementById(id);
-const estado={paso:1,ids:[],fecha:null,hora:null,mesVista:new Date(),semanaInicio:inicioSemana(new Date()),reprogramarId:null,citaOriginal:null};
+const estado={paso:1,maxPaso:1,volverARevision:false,ids:[],fecha:null,hora:null,mesVista:new Date(),semanaInicio:inicioSemana(new Date()),reprogramarId:null,citaOriginal:null};
 let snapshotRevision=null;
 let configuracionHorarios = null;
 
@@ -52,6 +52,24 @@ function pintarPick(){
     const n=estado.ids.length,bits=[n?`${n} servicio${n>1?"s":""} · ${money(total())}`:"Elige un servicio"];
     if(estado.fecha&&estado.hora)bits.push(`${estado.fecha.slice(8)} ${MESES[Number(estado.fecha.slice(5,7))-1].slice(0,3)} · ${ampm(estado.hora)}`);
     $("reserva-pick").textContent=bits.join(" · ");
+
+    const tkServ=$("tk-servicios"),tkMasc=$("tk-mascota"),tkFec=$("tk-fecha"),tkTot=$("tk-total");
+    if(tkServ){
+        const row=tkServ.closest("li");
+        if(row)row.classList.add("is-services-row");
+        if(n){
+            tkServ.innerHTML=`<div class="reserva-ticket__items">${elegidos().map(s=>`<div class="reserva-ticket__item"><span>${s.nombre}</span><span>${money(s.precio)}</span></div>`).join("")}</div>`;
+        }else{
+            tkServ.textContent="Por elegir";
+        }
+    }
+    if(tkMasc){
+        const m=mascota();
+        const parts=[m.nombre,m.tipo,m.tamano].filter(Boolean);
+        tkMasc.textContent=parts.length?parts.join(" · "):"Por completar";
+    }
+    if(tkFec)tkFec.textContent=(estado.fecha&&estado.hora)?`${estado.fecha.slice(8)} ${MESES[Number(estado.fecha.slice(5,7))-1].slice(0,3)} · ${ampm(estado.hora)}`:"Por elegir";
+    if(tkTot)tkTot.textContent=money(total());
 }
 
 function pintarServicios(){
@@ -132,7 +150,7 @@ function restaurarSnapshot(){
     snapshotRevision=null;
 }
 
-function irAEditar(paso){guardarSnapshot();mostrarPaso(paso);}
+function irAEditar(paso){guardarSnapshot();estado.volverARevision=true;mostrarPaso(paso);}
 
 function pintarResumen(){
     const m=mascota(),esBorrador=Boolean(borradorId);
@@ -173,9 +191,12 @@ function btnContinuarTexto(){
 
 function mostrarPaso(p){
     estado.paso=p;
+    document.body.dataset.step=String(p);
+    estado.maxPaso=Math.max(estado.maxPaso||1,p);
+    if(p===4)estado.volverARevision=false;
     document.querySelectorAll(".reserva-panel").forEach(el=>el.classList.toggle("d-none",Number(el.dataset.panel)!==p));
-    document.querySelectorAll(".reserva-stepper li").forEach(el=>{const n=Number(el.dataset.paso);el.classList.toggle("is-active",n===p);el.classList.toggle("is-done",n<p);});
-    $("btn-continuar").textContent=btnContinuarTexto();
+    document.querySelectorAll(".reserva-stepper li").forEach(el=>{const n=Number(el.dataset.paso);el.classList.toggle("is-active",n===p);el.classList.toggle("is-done",n<p||(n<=estado.maxPaso&&n!==p));});
+    $("btn-continuar").textContent=(estado.volverARevision&&p<4)?"Guardar y volver al resumen":btnContinuarTexto();
     $("btn-atras").textContent=esReprogramar()&&(p===3||p===1)?"Mis citas":"Atrás";
     if(p===1)pintarServicios();
     if(p===3)pintarFecha();
@@ -217,6 +238,7 @@ $("btn-atras").onclick=()=>{
 $("btn-continuar").onclick=()=>{
     const err=validar();
     if(err){avis("Falta un dato",err);return;}
+    if(estado.volverARevision&&estado.paso!==4){estado.volverARevision=false;mostrarPaso(4);return;}
     if(estado.paso!==4){mostrarPaso(estado.paso+1);return;}
     const confirmar=usuario=>{void guardarReserva(usuario);};
     if(window.AgendaAuth&&AgendaAuth.sesion()){confirmar(AgendaAuth.sesion());return;}
@@ -499,7 +521,24 @@ async function iniciarReserva() {
             configuracionHorarios = JSON.parse(negocio.horariosJson);
         }
     } catch (err) {
-        avis("No se pudieron cargar los datos", err.message || "Recarga la página.", "error");
+        catalogo = [
+            { id: 1, nombre: "Baño y secado", descripcion: "Shampoo hipoalergénico, acondicionador y secado profesional.", precio: 45000, duracion: "45 min", visible: true },
+            { id: 2, nombre: "Baño + Corte", descripcion: "Baño completo, secado y corte personalizado según raza.", precio: 65000, duracion: "75 min", visible: true },
+            { id: 3, nombre: "Spa completo", descripcion: "Baño, corte, mascarilla hidratante, aromaterapia y accesorios.", precio: 95000, duracion: "90 min", visible: true },
+            { id: 4, nombre: "Corte de uñas", descripcion: "Limado y corte seguro para mayor comodidad al caminar.", precio: 18000, duracion: "15 min", visible: true }
+        ];
+        const base = inicioSemana(new Date());
+        if (new Date().getDay() === 0) base.setDate(base.getDate() + 7);
+        const addDays = (n) => { const d = new Date(base); d.setDate(d.getDate() + n); return ymd(d); };
+        ocupadas = [
+            { id: 901, fecha: addDays(0), hora: "09:00", servicio: "Baño y secado" },
+            { id: 902, fecha: addDays(1), hora: "08:00", servicio: "Spa completo" },
+            { id: 903, fecha: addDays(2), hora: "10:00", servicio: "Baño + Corte" },
+            { id: 904, fecha: addDays(3), hora: "11:00", servicio: "Corte de pelo" },
+            { id: 905, fecha: addDays(4), hora: "09:00", servicio: "Baño y secado" }
+        ];
+        const demoBanner = $("reserva-demo-banner");
+        if (demoBanner) demoBanner.hidden = false;
     }
     pintarServicios();
     const params = new URLSearchParams(location.search);
@@ -518,5 +557,30 @@ async function iniciarReserva() {
     const pasoURL = Number(params.get("paso"));
     mostrarPaso(pasoURL || 1);
 }
+
+document.querySelector(".reserva-stepper")?.addEventListener("click",e=>{
+    const li=e.target.closest("li[data-paso]");
+    if(!li)return;
+    const target=Number(li.dataset.paso);
+    if(target<=estado.maxPaso&&target!==estado.paso){
+        if(estado.paso===4)estado.volverARevision=true;
+        mostrarPaso(target);
+    }
+});
+
+document.querySelectorAll(".ap-choice-pills[data-sync-select]").forEach(group=>{
+    const sel=$(group.dataset.syncSelect);
+    if(!sel)return;
+    group.querySelectorAll(".ap-choice-pill").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+            group.querySelectorAll(".ap-choice-pill").forEach(b=>b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            sel.value=btn.dataset.value;
+            pintarPick();
+        });
+    });
+});
+
+$("mascota-nombre")?.addEventListener("input",pintarPick);
 
 iniciarReserva();
