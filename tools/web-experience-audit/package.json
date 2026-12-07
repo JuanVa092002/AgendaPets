@@ -1,0 +1,22 @@
+{
+  "name": "multi-site-web-experience-audit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "audit": "node dist/cli.js",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --test dist/*.test.js"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "fflate": "^0.8.4",
+    "pino": "^9.6.0",
+    "playwright": "1.61.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -127,32 +127,31 @@ document.addEventListener("DOMContentLoaded", () => {
   initFlow(document.getElementById("lp-flow-hero"), 650);
   initFlow(document.getElementById("lp-flow-cta"), 320);
 
-  // 4. Hero Live Ticket Progression
-  const ticketRows = document.querySelectorAll(".lp-ticket__row");
-  const ticketBar = document.getElementById("lp-ticket-progress");
-  if (ticketRows.length && ticketBar) {
-    if (reduced) {
-      ticketRows.forEach((r) => r.classList.add("is-active"));
-      ticketBar.style.width = "100%";
-    } else {
-      let step = 0;
-      const renderTicket = () => {
-        ticketRows.forEach((r, idx) => r.classList.toggle("is-active", idx <= step));
-        ticketBar.style.width = `${(step + 1) * 25}%`;
-      };
-      renderTicket();
-      setInterval(() => {
-        if (step < 3) {
-          step += 1;
-          renderTicket();
-        } else {
-          setTimeout(() => {
-            step = 0;
-            renderTicket();
-          }, 1200);
-        }
-      }, 1800);
-    }
+  const demo = document.getElementById("demo-controles");
+  if (demo) {
+    const service = document.getElementById("demo-servicio");
+    const summary = document.getElementById("demo-resumen");
+    const confirm = document.getElementById("demo-confirmar");
+    const agenda = document.getElementById("demo-agenda");
+    const appointment = document.getElementById("demo-cita");
+    const pesos = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
+    const update = () => {
+      const option = service.selectedOptions[0];
+      const time = demo.querySelector('input[name="demo-hora"]:checked').value;
+      summary.textContent = `${option.dataset.duration} min · ${pesos.format(Number(option.dataset.price))}`;
+      if (!agenda.hidden) {
+        appointment.textContent = `Jueves · ${time} · Luna · ${option.textContent} · ${summary.textContent}`;
+      }
+    };
+    demo.addEventListener("change", update);
+    confirm.addEventListener("click", () => {
+      agenda.hidden = !agenda.hidden;
+      confirm.setAttribute("aria-expanded", String(!agenda.hidden));
+      confirm.textContent = agenda.hidden ? "Ver cita en la agenda" : "Ocultar cita de ejemplo";
+      update();
+    });
+    demo.hidden = false;
+    update();
   }
 
   // 5. Platform Sticky Nav Sync
@@ -265,7 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!reduced) {
       setInterval(() => {
-        if (!hovered && !document.hidden) setStage((idx + 1) % stageTabs.length);
+        if (!hovered && !stage.contains(document.activeElement) && !document.hidden) setStage((idx + 1) % stageTabs.length);
       }, 5000);
     }
   }

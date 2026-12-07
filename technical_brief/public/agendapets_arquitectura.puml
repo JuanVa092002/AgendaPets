@@ -1,0 +1,80 @@
+@startuml arquitectura-agendapets
+!theme plain
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.2
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+skinparam node {
+  BackgroundColor #FFF7ED
+  BorderColor #C2410C
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #475569
+}
+skinparam actor {
+  BackgroundColor #F1F5F9
+  BorderColor #334155
+}
+
+title Diagrama de Arquitectura - AgendaPets\n
+
+actor "Cliente" as Cliente
+actor "Administrador\ndel negocio" as Admin
+
+node "Firebase Hosting\nsitio-xxxx\nHTML y JavaScript" as Web
+node "Cloudflare\nTunnel + TLS" as Cloudflare
+
+node "PC" as PC {
+  rectangle "cloudflared\ntunel-xxxx" as Tunnel
+  rectangle "Docker" as Docker {
+    component "API Java\ncontenedor-xxxx\npuerto-x" as API
+  }
+}
+
+database "PostgreSQL\nen la nube" as DB
+
+Cliente --> Web
+Admin --> Web
+Web --> Cloudflare : HTTPS
+Cloudflare <-down-> Tunnel
+Tunnel --> API
+API --> DB
+
+note right of Cloudflare
+  Un hostname, api-xxxx.
+  TLS lo cierra Cloudflare.
+end note
+
+note bottom of PC
+  El PC no guarda las citas.
+  Si se apaga, la web sigue
+  y la API no responde.
+end note
+
+note right of DB
+  Dueños, mascotas, servicios
+  y reservas viven aquí.
+end note
+
+legend right
+  |= Flujo |= Descripción |
+  | Sitio | Archivos estáticos. Sin empaquetador. |
+  | Túnel | Una ruta entra solo a esta API. |
+  | Datos | La base no está dentro del contenedor. |
+  | Otras rutas | Existen. No se nombran aquí. |
+endlegend
+
+@enduml

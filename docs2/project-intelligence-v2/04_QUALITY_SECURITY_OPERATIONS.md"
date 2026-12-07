@@ -1,0 +1,64 @@
+# AgendaPets — Quality, Security & Operations (V2)
+
+> **Classification**: Operational and security audit  
+> **Source of truth**: Primary code + executed commands + `03_CLAIM_EVIDENCE_LEDGER.md`
+
+---
+
+## Commands Executed (Reproducible)
+
+| Command | Date | Environment | Result | Notes |
+|---------|------|-------------|--------|-------|
+| `./mvnw clean compile` | 2026-10-13 | Local (Java 17) | SUCCESS | Full compilation |
+| `./mvnw test` | 2026-10-13 | Local (H2 profile) | SUCCESS (1 test) | Only `AgendapetsApplicationTests` (context loader) |
+| `./mvnw package -DskipTests` | 2026-10-13 | Local | SUCCESS | 52MB JAR produced |
+
+**Test Coverage**: Not measured with JaCoCo or equivalent. Only 1 test class exists. Coverage is unknown but visibly minimal.
+
+---
+
+## Security Findings (Scope: Static Code Review)
+
+| Finding | Severity | Evidence | Status |
+|---------|----------|----------|--------|
+| JWT stored in `localStorage` | HIGH (XSS) | `api.js:19`, `auth.js` | Confirmed vulnerability |
+| `spring.jpa.hibernate.ddl-auto=update` default | HIGH (data loss risk) | `application.properties:13` | Confirmed |
+| HikariCP max-pool-size=5 | MEDIUM (bottleneck) | `application.properties:17` | Confirmed |
+| Seed data with weak passwords (`admin123`) | MEDIUM | `DataInitializer.java` | Confirmed (demo only) |
+| No CSRF protection on state-changing endpoints | MEDIUM | Spring Security config review | Potential (stateless JWT mitigates some risk) |
+| No rate limiting visible | LOW | No `@RateLimiter` or filter found | Not implemented |
+| Secrets via env vars only | GOOD | `application.properties` placeholders | Verified |
+
+**OWASP Claim**: Not declared. This was a limited static review, not a full penetration test.
+
+---
+
+## CI/CD Reality
+
+- GitHub Actions workflow exists (`.github/workflows/ci.yml`)
+- Pipeline runs build + package
+- **Tests are explicitly skipped** (`-DskipTests`)
+- No deployment step is active in the main workflow (separate deploy workflow exists but is disabled)
+
+**Conclusion**: CI validates compilation but does not validate behavior.
+
+---
+
+## Deployment State (Per Application)
+
+| Application | Code Exists | Build Reproducible | Artifact | Deploy Configured | Service Verified Live | Real Usage Evidence |
+|-------------|-------------|--------------------|----------|-------------------|-----------------------|---------------------|
+| Backend (Spring Boot) | Yes | Yes (Maven) | 52MB JAR in Docker | Docker + Cloudflare Tunnel (documented) | No (not executed in this audit) | None found |
+| Frontend (static) | Yes | Yes (no build step) | Static files | Vercel / Cloudflare config files exist | No | None found |
+
+---
+
+## Recommendations (Prioritized)
+
+1. **P0**: Replace `ddl-auto=update` with Flyway migrations + `validate` mode
+2. **P0**: Move JWT to HttpOnly cookies (or at minimum document the XSS risk)
+3. **P1**: Increase HikariCP pool size and add monitoring
+4. **P1**: Add meaningful tests (auth flow, reservation state transitions, ownership checks)
+5. **P2**: Enable test execution in CI and add coverage reporting
+
+All recommendations are based on verifiable configuration and code observations.

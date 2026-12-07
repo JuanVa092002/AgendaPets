@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Informe técnico — AgendaPets</title>
+<style>
+  @page { size: 210mm 9000mm; margin: 12mm 14mm; }
+  body { font-family: "Segoe UI", Calibri, sans-serif; color: #1e293b; font-size: 11pt; line-height: 1.42; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4px; }
+  h2 { font-size: 14pt; margin: 18px 0 8px; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; }
+  h3 { font-size: 12pt; margin: 14px 0 6px; }
+  p { margin: 0 0 8px; }
+  .cover { text-align: center; padding: 18px 8px 4px; }
+  .kicker { color: #475569; font-size: 12pt; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 10pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; }
+  code { font-family: Consolas, monospace; font-size: 9pt; }
+  img { width: 100%; height: auto; margin: 6px 0 12px; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="kicker">Informe técnico</div>
+  <h1>AgendaPets</h1>
+  <p>Agenda de servicios para un negocio de mascotas</p>
+  <p><strong>Responsable:</strong> Juan Carlos Pastas Valencia</p>
+  <p>Corte: 20 de octubre de 2026</p>
+</div>
+
+<h2>Resumen</h2>
+<p>AgendaPets es la agenda de un negocio que atiende mascotas. El cliente ve qué horas están libres, elige servicios y deja una reserva. Quien administra el negocio ve todas las citas. El cliente solo ve las suyas.</p>
+<p>El valor no está en el formulario. Está en tres decisiones: el precio lo calcula el servidor, el calendario público no muestra de quién es la cita, y un despliegue no mueve el checkout que ya está sirviendo.</p>
+<table>
+  <tr><th>Capa</th><th>Tecnología</th></tr>
+  <tr><td>Web</td><td>HTML, CSS y JavaScript. Sin empaquetador. Firebase Hosting</td></tr>
+  <tr><td>API</td><td>Java 17, Spring Boot, en Docker, en el PC</td></tr>
+  <tr><td>Sesión</td><td>JWT. El servidor no guarda sesión</td></tr>
+  <tr><td>Datos</td><td>PostgreSQL en la nube. No vive en el contenedor</td></tr>
+  <tr><td>Salida a internet</td><td>Un túnel de Cloudflare y HTTPS</td></tr>
+  <tr><td>Pruebas</td><td>Maven, con una base en memoria. No tocan la base real</td></tr>
+  <tr><td>Publicación</td><td>CI en GitHub. El PC despliega solo si esas pruebas pasan</td></tr>
+</table>
+<table>
+  <tr><th>Qué</th><th>En este informe</th></tr>
+  <tr><td>Sitio</td><td>sitio-xxxx</td></tr>
+  <tr><td>API</td><td>api-xxxx</td></tr>
+  <tr><td>Túnel</td><td>tunel-xxxx</td></tr>
+  <tr><td>Red Docker</td><td>red-xxxx</td></tr>
+  <tr><td>Contenedor</td><td>contenedor-xxxx</td></tr>
+  <tr><td>Puerto interno</td><td>puerto-x</td></tr>
+</table>
+
+<h2>Problema y solución</h2>
+<p>Una agenda en papel o en un chat pierde horas, mezcla clientes y no deja claro cuánto vale la cita. El cliente necesita ver un hueco libre sin enterarse de quién más reservó.</p>
+<table>
+  <tr><th>Quién</th><th>Qué ve</th></tr>
+  <tr><td>Visitante</td><td>Servicios y horas ocupadas. De cada hora ocupada solo salen fecha y hora</td></tr>
+  <tr><td>Cliente</td><td>Sus mascotas y sus reservas. No las de otro correo</td></tr>
+  <tr><td>Administrador</td><td>Todas las reservas, los usuarios y el catálogo. Solo este rol borra</td></tr>
+</table>
+
+<h2>Arquitectura</h2>
+<p>La web es un conjunto de archivos. No hay un servidor de pantallas. Esos archivos llaman a una API. La API está en el PC y sale por un hostname del túnel. Las citas están en PostgreSQL, fuera del PC.</p>
+<img src="agendapets_arquitectura.png" alt="Arquitectura de AgendaPets" />
+
+<h2>Una cita</h2>
+<p>El catálogo de servicios se puede leer sin iniciar sesión. El calendario también pide las horas ya tomadas, y esa respuesta no trae mascota ni dueño. Una reserva cancelada o en borrador no bloquea la hora. El total de la cita no lo escribe el navegador: la API suma los precios del catálogo.</p>
+<img src="agendapets_flujo.png" alt="Flujo de una cita" />
+<p>Límite real: la pantalla oculta las horas ocupadas, pero la API todavía no rechaza dos reservas de la misma fecha y hora si llegan a la vez. El siguiente refuerzo es una regla en el servidor, no otro formulario.</p>
+
+<h2>Red del PC</h2>
+<p>La API no se publica abriendo el router. El PC abre un túnel hacia Cloudflare. Cloudflare cierra el HTTPS y devuelve la petición por esa salida. El hostname elige el contenedor. Esta API es una ruta. Hay otras rutas en el mismo túnel. No se nombran aquí.</p>
+<img src="agendapets_red.png" alt="Red del PC" />
+<table>
+  <tr><th>Paso</th><th>Qué pasa</th></tr>
+  <tr><td>1</td><td>El navegador pide api-xxxx</td></tr>
+  <tr><td>2</td><td>El DNS de zona-xxxx apunta al túnel</td></tr>
+  <tr><td>3</td><td>Cloudflare termina el TLS</td></tr>
+  <tr><td>4</td><td>El túnel, ya abierto desde el PC, recibe la petición</td></tr>
+  <tr><td>5</td><td>La ruta api-xxxx entra a contenedor-xxxx, puerto-x, en red-xxxx</td></tr>
+  <tr><td>6</td><td>La API habla con PostgreSQL por su cuenta. Esa salida no usa el túnel</td></tr>
+</table>
+<p>El puerto interno no es el puerto del PC. Otro contenedor puede usar el mismo número. Hay un puerto solo en 127.0.0.1 para probar en la máquina. Cloudflare no entra por ese puerto. El número no se publica. El Compose de esta API no incluye el proceso del túnel. Publicarla no reinicia las otras rutas.</p>
+
+<h2>De un cambio a producción</h2>
+<p>Un push a la rama principal dispara pruebas en GitHub. Si pasan, el PC recibe el SHA exacto, no la palabra “última versión”. Crea una copia de trabajo aparte, vuelve a correr las pruebas, levanta el contenedor nuevo y pregunta el health. Si el health falla, vuelve a la imagen anterior. El directorio que ya estaba en uso no se mueve. Un despliegue que ya empezó no se cancela porque llegó otro.</p>
+<img src="agendapets_sdlc.png" alt="Ciclo de despliegue" />
+<table>
+  <tr><th>Decisión</th><th>Para qué</th></tr>
+  <tr><td>Pruebas en una base en memoria</td><td>CI no escribe en la base de producción</td></tr>
+  <tr><td>Copia de trabajo por SHA</td><td>El checkout activo no se resetea</td></tr>
+  <tr><td>El entorno de producción se copia en el PC, con permisos privados</td><td>No está en Git ni en el workspace del runner</td></tr>
+  <tr><td>Candado de un solo despliegue</td><td>Dos publicaciones no recrean el contenedor a la vez</td></tr>
+  <tr><td>Imagen anterior etiquetada</td><td>Hay vuelta atrás sin borrar contenedores a mano</td></tr>
+</table>
+
+<h2>Límite</h2>
+<p>Hay una sola API de producción. Si el PC o Docker se apagan, el sitio sigue en Firebase y las reservas no se pueden crear. Las otras rutas del túnel no reemplazan a esta. El calendario público evita mostrar datos de otros clientes. Aún no impide, por sí solo, dos citas en el mismo horario si las dos peticiones llegan juntas.</p>
+
+<h2>Resultado</h2>
+<p>AgendaPets es una agenda con dueño, mascota, servicios y hora. El cliente no ve las citas ajenas. El precio sale del catálogo. La base no está en el PC. La API sale por un túnel que comparte con otras aplicaciones, sin nombrarlas y sin reiniciarlas cuando esta se publica.</p>
+</body>
+</html>

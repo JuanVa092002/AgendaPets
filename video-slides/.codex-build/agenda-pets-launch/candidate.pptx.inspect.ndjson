@@ -1,0 +1,149 @@
+{"kind":"deck","id":"pr/jwonyt","name":"Deck"}
+{"kind":"layout","layoutId":"051be75a-b0a8-443e-b312-892d4f190d8a","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"35f18c9d-1073-489d-b9be-3415e1045734","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/ju1ia0","slide":1,"title":"La reserva que libera tiempo para cuidar mascotas","textShapes":3}
+{"kind":"shape","id":"sh/srqx0jip","slide":1,"bbox":[0,0,1280,720]}
+{"kind":"shape","id":"sh/6p8fy90j","slide":1,"bbox":[650,0,170,720]}
+{"kind":"textbox","id":"sh/4nqxwzid","slide":1,"text":"La reserva que libera tiempo para cuidar mascotas","textPreview":"La reserva que libera tiempo para cuidar mascotas","textChars":49,"textLines":1,"bbox":[76,188,540,215]}
+{"kind":"textbox","id":"sh/jmxw3u18","slide":1,"text":"Lanzamiento de producto\nPlataforma web para peluquerías de mascotas","textPreview":"Lanzamiento de producto | Plataforma web para peluquerías de mascotas","textChars":67,"textLines":2,"bbox":[76,438,455,70]}
+{"kind":"textbox","id":"sh/i1ofup0n","slide":1,"text":"AGENDA PETS  |  2026","textPreview":"AGENDA PETS  |  2026","textChars":20,"textLines":1,"bbox":[76,626,320,22]}
+{"kind":"image","id":"im/i503utwz","slide":1,"name":"","alt":"AgendaPets landing page","bbox":[700,0,580,720]}
+{"kind":"image","id":"im/sb2l0ne1","slide":1,"name":"","alt":"AgendaPets logo","bbox":[76,80,225,62]}
+{"kind":"notes","id":"nt/ju1ia0","slide":1,"text":"Activos de AgendaPets suministrados por el proyecto."}
+{"kind":"slide","id":"sl/r7i028","slide":2,"title":"El costo oculto de una cita","textShapes":11}
+{"kind":"textbox","id":"sh/m103q1s3","slide":2,"text":"El costo oculto de una cita","textPreview":"El costo oculto de una cita","textChars":27,"textLines":1,"bbox":[72,48,1040,58]}
+{"kind":"textbox","id":"sh/9ormlgru","slide":2,"text":"La operación manual interrumpe el trabajo que más importa","textPreview":"La operación manual interrumpe el trabajo que más importa","textChars":57,"textLines":1,"bbox":[72,102,1040,25]}
+{"kind":"shape","id":"sh/8nilsba9","slide":2,"bbox":[72,131,1136,2]}
+{"kind":"textbox","id":"sh/vq94n69k","slide":2,"text":"Cada reserva compite con la atención al animal","textPreview":"Cada reserva compite con la atención al animal","textChars":46,"textLines":1,"bbox":[72,180,650,56]}
+{"kind":"textbox","id":"sh/up03u1sz","slide":2,"text":"Cuando una peluquería depende de llamadas y mensajes, el cliente espera una respuesta y el equipo deja de atender su operación.","textPreview":"Cuando una peluquería depende de llamadas y mensajes, el cliente espera una respuesta y el equipo deja de atender su operación.","textChars":127,"textLines":1,"bbox":[72,255,560,112]}
+{"kind":"shape","id":"sh/hsrmpgrq","slide":2,"bbox":[72,424,22,22]}
+{"kind":"textbox","id":"sh/wrilwba5","slide":2,"text":"Cliente","textPreview":"Cliente","textChars":7,"textLines":1,"bbox":[116,420,145,28]}
+{"kind":"textbox","id":"sh/jut4rq9w","slide":2,"text":"No sabe qué servicios, precios u horarios están disponibles","textPreview":"No sabe qué servicios, precios u horarios están disponibles","textChars":59,"textLines":1,"bbox":[280,420,680,30]}
+{"kind":"shape","id":"sh/itk3ylsb","slide":2,"bbox":[72,496,22,22]}
+{"kind":"textbox","id":"sh/0bmdgjm5","slide":2,"text":"Equipo","textPreview":"Equipo","textChars":6,"textLines":1,"bbox":[116,492,145,28]}
+{"kind":"textbox","id":"sh/1cve9onq","slide":2,"text":"Interrumpe el cuidado para responder y coordinar","textPreview":"Interrumpe el cuidado para responder y coordinar","textChars":48,"textLines":1,"bbox":[280,492,680,30]}
+{"kind":"shape","id":"sh/e9kve94z","slide":2,"bbox":[72,568,22,22]}
+{"kind":"textbox","id":"sh/fadw7e5k","slide":2,"text":"Negocio","textPreview":"Negocio","textChars":7,"textLines":1,"bbox":[116,564,145,28]}
+{"kind":"textbox","id":"sh/ofmxkjm1","slide":2,"text":"Pierde visibilidad sobre su agenda y sus servicios","textPreview":"Pierde visibilidad sobre su agenda y sus servicios","textChars":50,"textLines":1,"bbox":[280,564,680,30]}
+{"kind":"textbox","id":"sh/pgvedonm","slide":2,"text":"La coordinación debería ocurrir sin fricción, incluso cuando el equipo está ocupado.","textPreview":"La coordinación debería ocurrir sin fricción, incluso cuando el equipo está ocupado.","textChars":84,"textLines":1,"bbox":[72,654,900,24]}
+{"kind":"notes","id":"nt/r7i028","slide":2,"text":"Problema basado en el guion y storyboard internos del proyecto."}
+{"kind":"slide","id":"sl/1zuji7","slide":3,"title":"Dos expectativas que hoy chocan","textShapes":8}
+{"kind":"textbox","id":"sh/e9cjm5k7","slide":3,"text":"Dos expectativas que hoy chocan","textPreview":"Dos expectativas que hoy chocan","textChars":31,"textLines":1,"bbox":[72,48,1040,58]}
+{"kind":"shape","id":"sh/1cnixkji","slide":3,"bbox":[72,131,1136,2]}
+{"kind":"shape","id":"sh/gbe1of2x","slide":3,"bbox":[72,186,522,366]}
+{"kind":"shape","id":"sh/r6l0ra1g","slide":3,"bbox":[686,186,522,366]}
+{"kind":"textbox","id":"sh/65cji5kv","slide":3,"text":"Dueño de mascota","textPreview":"Dueño de mascota","textChars":16,"textLines":1,"bbox":[112,222,390,40]}
+{"kind":"textbox","id":"sh/t83itkjm","slide":3,"text":"Quiere ver opciones claras y reservar a su ritmo.","textPreview":"Quiere ver opciones claras y reservar a su ritmo.","textChars":49,"textLines":1,"bbox":[112,294,388,78]}
+{"kind":"textbox","id":"sh/s7u1kf21","slide":3,"text":"Servicios\nPrecio\nHorario","textPreview":"Servicios | Precio | Horario","textChars":24,"textLines":3,"bbox":[112,418,230,88]}
+{"kind":"textbox","id":"sh/b2pk3u1k","slide":3,"text":"Peluquería","textPreview":"Peluquería","textChars":10,"textLines":1,"bbox":[726,222,390,40]}
+{"kind":"textbox","id":"sh/q1gjupkf","slide":3,"text":"Necesita mantener el foco en el cuidado y la operación.","textPreview":"Necesita mantener el foco en el cuidado y la operación.","textChars":55,"textLines":1,"bbox":[726,294,388,78]}
+{"kind":"textbox","id":"sh/ovedc3ex","slide":3,"text":"Agenda\nServicios\nPrecios","textPreview":"Agenda | Servicios | Precios","textChars":24,"textLines":3,"bbox":[726,418,230,88]}
+{"kind":"textbox","id":"sh/pwnu58fi","slide":3,"text":"AgendaPets alinea ambas experiencias en una misma reserva.","textPreview":"AgendaPets alinea ambas experiencias en una misma reserva.","textChars":58,"textLines":1,"bbox":[72,607,1000,40]}
+{"kind":"notes","id":"nt/1zuji7","slide":3,"text":"Insight basado en el guion interno del lanzamiento."}
+{"kind":"slide","id":"sl/affl1d","slide":4,"title":"AgendaPets en acción","textShapes":8}
+{"kind":"textbox","id":"sh/id4vqxcr","slide":4,"text":"AgendaPets en acción","textPreview":"AgendaPets en acción","textChars":20,"textLines":1,"bbox":[72,58,760,52]}
+{"kind":"textbox","id":"sh/5gfu1sv2","slide":4,"text":"Video: qué es AgendaPets y cómo funciona para cada lado de la reserva","textPreview":"Video: qué es AgendaPets y cómo funciona para cada lado de la reserva","textChars":69,"textLines":1,"bbox":[72,118,850,32]}
+{"kind":"shape","id":"sh/4f6ds7ux","slide":4,"bbox":[72,196,760,428]}
+{"kind":"shape","id":"sh/r2xc32d8","slide":4,"bbox":[388,344,128,128]}
+{"kind":"textbox","id":"sh/61ovuxcn","slide":4,"text":"▶","textPreview":"▶","textChars":1,"textLines":1,"bbox":[420,359,65,65]}
+{"kind":"textbox","id":"sh/d4fu5cve","slide":4,"text":"INSERTAR VIDEO AQUÍ","textPreview":"INSERTAR VIDEO AQUÍ","textChars":19,"textLines":1,"bbox":[265,526,380,26]}
+{"kind":"textbox","id":"sh/s36dw7ut","slide":4,"text":"Cliente","textPreview":"Cliente","textChars":7,"textLines":1,"bbox":[900,233,220,28]}
+{"kind":"textbox","id":"sh/f6hc7mdk","slide":4,"text":"Explora servicios\nRegistra su mascota\nElige un horario\nConfirma su cita","textPreview":"Explora servicios | Registra su mascota | Elige un horario | Confirma su cita","textChars":71,"textLines":4,"bbox":[900,278,240,128]}
+{"kind":"textbox","id":"sh/e5ovyhcz","slide":4,"text":"Administrador","textPreview":"Administrador","textChars":13,"textLines":1,"bbox":[900,463,220,28]}
+{"kind":"textbox","id":"sh/gr2pg7ah","slide":4,"text":"Mantiene servicios, precios y disponibilidad actualizados.","textPreview":"Mantiene servicios, precios y disponibilidad actualizados.","textChars":58,"textLines":1,"bbox":[900,508,236,86]}
+{"kind":"notes","id":"nt/affl1d","slide":4,"text":"Placeholder para el video de AgendaPets. Reemplazar el rectángulo central con el archivo de video antes de la presentación."}
+{"kind":"slide","id":"sl/6pyhco","slide":5,"title":"El producto detrás de la experiencia","textShapes":5}
+{"kind":"textbox","id":"sh/l4jex0fm","slide":5,"text":"El producto detrás de la experiencia","textPreview":"El producto detrás de la experiencia","textChars":36,"textLines":1,"bbox":[72,56,560,52]}
+{"kind":"textbox","id":"sh/yh8vmlgb","slide":5,"text":"AgendaPets reúne la información que antes vivía en mensajes dispersos","textPreview":"AgendaPets reúne la información que antes vivía en mensajes dispersos","textChars":69,"textLines":1,"bbox":[72,128,560,64]}
+{"kind":"textbox","id":"sh/cfqdkby5","slide":5,"text":"La reserva empieza con información clara","textPreview":"La reserva empieza con información clara","textChars":40,"textLines":1,"bbox":[72,258,485,105]}
+{"kind":"textbox","id":"sh/dgzutgfq","slide":5,"text":"Servicios y precios visibles.\nDatos de la mascota.\nHorarios disponibles.\nConfirmación y gestión de la cita.","textPreview":"Servicios y precios visibles. | Datos de la mascota. | Horarios disponibles. | Confirmación y gestión de la cita.","textChars":107,"textLines":4,"bbox":[72,410,420,150]}
+{"kind":"textbox","id":"sh/qd8vilgz","slide":5,"text":"Pantalla real del producto","textPreview":"Pantalla real del producto","textChars":26,"textLines":1,"bbox":[72,648,520,20]}
+{"kind":"image","id":"im/mlwv2dgj","slide":5,"name":"","geometry":"roundRect","alt":"Pantalla de servicios de AgendaPets","bbox":[650,70,550,520]}
+{"kind":"notes","id":"nt/6pyhco","slide":5,"text":"Captura de producto suministrada por AgendaPets. Funcionalidades demostradas en el storyboard interno."}
+{"kind":"slide","id":"sl/itxj11","slide":6,"title":"Reserva en cuatro pasos","textShapes":11}
+{"kind":"textbox","id":"sh/dszid07i","slide":6,"text":"Reserva en cuatro pasos","textPreview":"Reserva en cuatro pasos","textChars":23,"textLines":1,"bbox":[72,48,1040,58]}
+{"kind":"textbox","id":"sh/qp8j2l8r","slide":6,"text":"Una ruta simple desde el servicio hasta la confirmación","textPreview":"Una ruta simple desde el servicio hasta la confirmación","textChars":55,"textLines":1,"bbox":[72,102,1040,25]}
+{"kind":"shape","id":"sh/rqh0bqpc","slide":6,"bbox":[72,131,1136,2]}
+{"kind":"shape","id":"sh/4nq10bql","slide":6,"bbox":[72,192,250,52]}
+{"kind":"textbox","id":"sh/5ozi9g76","slide":6,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[88,202,28,25]}
+{"kind":"textbox","id":"sh/ilojyl8v","slide":6,"text":"Elegir servicios","textPreview":"Elegir servicios","textChars":16,"textLines":1,"bbox":[126,201,180,28]}
+{"kind":"shape","id":"sh/gz61wbqp","slide":6,"bbox":[358,192,250,52]}
+{"kind":"textbox","id":"sh/h0fi5g7a","slide":6,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[374,202,28,25]}
+{"kind":"textbox","id":"sh/h8fqto7e","slide":6,"text":"Registrar mascota","textPreview":"Registrar mascota","textChars":17,"textLines":1,"bbox":[412,201,180,28]}
+{"kind":"shape","id":"sh/v6x8rep8","slide":6,"bbox":[644,192,250,52]}
+{"kind":"textbox","id":"sh/ul4ry9on","slide":6,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[660,202,28,25]}
+{"kind":"textbox","id":"sh/9kvqp472","slide":6,"text":"Seleccionar horario","textPreview":"Seleccionar horario","textChars":19,"textLines":1,"bbox":[698,201,180,28]}
+{"kind":"shape","id":"sh/nid8nepc","slide":6,"bbox":[930,192,250,52]}
+{"kind":"textbox","id":"sh/mh47u98r","slide":6,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[946,202,28,25]}
+{"kind":"textbox","id":"sh/lgvql476","slide":6,"text":"Confirmar cita","textPreview":"Confirmar cita","textChars":14,"textLines":1,"bbox":[984,201,180,28]}
+{"kind":"textbox","id":"sh/cz698zyh","slide":6,"text":"El cliente conserva control sobre su tiempo y su cita.","textPreview":"El cliente conserva control sobre su tiempo y su cita.","textChars":54,"textLines":1,"bbox":[72,622,850,34]}
+{"kind":"image","id":"im/254bmhkj","slide":6,"name":"","geometry":"roundRect","alt":"Elegir servicios","bbox":[72,270,250,285]}
+{"kind":"image","id":"im/batk721s","slide":6,"name":"","geometry":"roundRect","alt":"Registrar mascota","bbox":[358,270,250,285]}
+{"kind":"image","id":"im/nm9k3i1w","slide":6,"name":"","geometry":"roundRect","alt":"Seleccionar horario","bbox":[644,270,250,285]}
+{"kind":"image","id":"im/fipkzi1k","slide":6,"name":"","geometry":"roundRect","alt":"Confirmar cita","bbox":[930,270,250,285]}
+{"kind":"notes","id":"nt/itxj11","slide":6,"text":"Capturas de producto suministradas por AgendaPets. Los pasos representan la funcionalidad demostrada en el storyboard interno."}
+{"kind":"slide","id":"sl/kyhodk","slide":7,"title":"Una agenda que trabaja con el equipo","textShapes":6}
+{"kind":"textbox","id":"sh/eh8bm50r","slide":7,"text":"Una agenda que trabaja con el equipo","textPreview":"Una agenda que trabaja con el equipo","textChars":36,"textLines":1,"bbox":[72,48,1040,58]}
+{"kind":"textbox","id":"sh/1kzuhkji","slide":7,"text":"El panel administrativo mantiene la oferta actualizada","textPreview":"El panel administrativo mantiene la oferta actualizada","textChars":54,"textLines":1,"bbox":[72,102,1040,25]}
+{"kind":"shape","id":"sh/0jqtofix","slide":7,"bbox":[72,131,1136,2]}
+{"kind":"textbox","id":"sh/ml8bqp03","slide":7,"text":"Operación centralizada","textPreview":"Operación centralizada","textChars":22,"textLines":1,"bbox":[72,195,480,45]}
+{"kind":"textbox","id":"sh/9ojulkje","slide":7,"text":"La peluquería mantiene sus servicios, precios y duración actualizados desde su panel administrativo.","textPreview":"La peluquería mantiene sus servicios, precios y duración actualizados desde su panel administrativo.","textChars":100,"textLines":1,"bbox":[72,270,520,100]}
+{"kind":"textbox","id":"sh/onatsfit","slide":7,"text":"Menos coordinación manual.\nMás claridad para el cliente.\nUna oferta que refleja la operación real.","textPreview":"Menos coordinación manual. | Más claridad para el cliente. | Una oferta que refleja la operación real.","textChars":98,"textLines":3,"bbox":[72,433,510,120]}
+{"kind":"textbox","id":"sh/3qxs7q14","slide":7,"text":"El producto no reemplaza el cuidado. Protege el tiempo para hacerlo bien.","textPreview":"El producto no reemplaza el cuidado. Protege el tiempo para hacerlo bien.","textChars":73,"textLines":1,"bbox":[72,630,530,45]}
+{"kind":"image","id":"im/y9sn65wn","slide":7,"name":"","geometry":"roundRect","alt":"Panel administrativo de AgendaPets","bbox":[720,180,460,420]}
+{"kind":"notes","id":"nt/kyhodk","slide":7,"text":"Captura del panel administrativo suministrada por AgendaPets. Claim basado en el storyboard interno."}
+{"kind":"slide","id":"sl/jwgrla","slide":8,"title":"Lo que ya funciona","textShapes":13}
+{"kind":"textbox","id":"sh/pov25s3i","slide":8,"text":"Lo que ya funciona","textPreview":"Lo que ya funciona","textChars":18,"textLines":1,"bbox":[72,48,1040,58]}
+{"kind":"textbox","id":"sh/2143udkr","slide":8,"text":"El lanzamiento se apoya en flujos demostrados por el producto","textPreview":"El lanzamiento se apoya en flujos demostrados por el producto","textChars":61,"textLines":1,"bbox":[72,102,1040,25]}
+{"kind":"shape","id":"sh/nmdk3ilc","slide":8,"bbox":[72,131,1136,2]}
+{"kind":"shape","id":"sh/0zmls32l","slide":8,"bbox":[72,170,490,61]}
+{"kind":"textbox","id":"sh/10v21836","slide":8,"text":"Catálogo","textPreview":"Catálogo","textChars":8,"textLines":1,"bbox":[96,183,150,27]}
+{"kind":"textbox","id":"sh/exk3qtkv","slide":8,"text":"Servicios y precios en COP","textPreview":"Servicios y precios en COP","textChars":26,"textLines":1,"bbox":[254,181,285,32]}
+{"kind":"shape","id":"sh/fydkzyl0","slide":8,"bbox":[72,255,490,61]}
+{"kind":"textbox","id":"sh/sv21o32p","slide":8,"text":"Mascota","textPreview":"Mascota","textChars":7,"textLines":1,"bbox":[96,268,150,27]}
+{"kind":"textbox","id":"sh/dwb2x83a","slide":8,"text":"Ficha con datos relevantes para la atención","textPreview":"Ficha con datos relevantes para la atención","textChars":43,"textLines":1,"bbox":[254,266,285,32]}
+{"kind":"shape","id":"sh/1cfm94vq","slide":8,"bbox":[72,340,490,61]}
+{"kind":"textbox","id":"sh/0b65gzu5","slide":8,"text":"Disponibilidad","textPreview":"Disponibilidad","textChars":14,"textLines":1,"bbox":[96,353,150,27]}
+{"kind":"textbox","id":"sh/zax47ud0","slide":8,"text":"Horarios consultables y bloqueo de turnos ocupados","textPreview":"Horarios consultables y bloqueo de turnos ocupados","textChars":50,"textLines":1,"bbox":[254,351,285,32]}
+{"kind":"shape","id":"sh/e9onepcf","slide":8,"bbox":[72,425,490,61]}
+{"kind":"textbox","id":"sh/d8fm5kvu","slide":8,"text":"Autogestión","textPreview":"Autogestión","textChars":11,"textLines":1,"bbox":[96,438,150,27]}
+{"kind":"textbox","id":"sh/s765cfu9","slide":8,"text":"Confirmar, reprogramar y cancelar citas","textPreview":"Confirmar, reprogramar y cancelar citas","textChars":39,"textLines":1,"bbox":[254,436,285,32]}
+{"kind":"shape","id":"sh/r6d43ado","slide":8,"bbox":[72,510,490,61]}
+{"kind":"textbox","id":"sh/q543apc3","slide":8,"text":"Panel admin","textPreview":"Panel admin","textChars":11,"textLines":1,"bbox":[96,523,150,27]}
+{"kind":"textbox","id":"sh/54vm1kvi","slide":8,"text":"Edición de servicio, precio, duración y visibilidad","textPreview":"Edición de servicio, precio, duración y visibilidad","textChars":51,"textLines":1,"bbox":[254,521,285,32]}
+{"kind":"textbox","id":"sh/wnq5of2t","slide":8,"text":"Sin pagos online ni recordatorios automáticos en esta versión.","textPreview":"Sin pagos online ni recordatorios automáticos en esta versión.","textChars":62,"textLines":1,"bbox":[650,596,510,42]}
+{"kind":"image","id":"im/32hsrudo","slide":8,"name":"","geometry":"roundRect","alt":"Confirmación de reserva AgendaPets","bbox":[650,170,500,390]}
+{"kind":"notes","id":"nt/jwgrla","slide":8,"text":"Claims verificados en README-render.md del proyecto. La nota limita explícitamente funcionalidades no incluidas."}
+{"kind":"slide","id":"sl/dyha12","slide":9,"title":"Una entrada precisa a un mercado grande","textShapes":9}
+{"kind":"textbox","id":"sh/fat8nup0","slide":9,"text":"Una entrada precisa a un mercado grande","textPreview":"Una entrada precisa a un mercado grande","textChars":39,"textLines":1,"bbox":[72,62,880,54]}
+{"kind":"textbox","id":"sh/gb2pwzql","slide":9,"text":"Empezamos por la operación de pequeños negocios de grooming","textPreview":"Empezamos por la operación de pequeños negocios de grooming","textChars":59,"textLines":1,"bbox":[72,126,680,32]}
+{"kind":"shape","id":"sh/1cbqp476","slide":9,"bbox":[72,255,328,172]}
+{"kind":"textbox","id":"sh/2xkry9or","slide":9,"text":"Ahora","textPreview":"Ahora","textChars":5,"textLines":1,"bbox":[100,283,240,28]}
+{"kind":"textbox","id":"sh/3yt8rupc","slide":9,"text":"Reservas y operación de servicios","textPreview":"Reservas y operación de servicios","textChars":33,"textLines":1,"bbox":[100,330,270,62]}
+{"kind":"shape","id":"sh/oz290z6x","slide":9,"bbox":[442,255,328,172]}
+{"kind":"textbox","id":"sh/p0bqt472","slide":9,"text":"Después","textPreview":"Después","textChars":7,"textLines":1,"bbox":[470,283,240,28]}
+{"kind":"textbox","id":"sh/ihg7m58n","slide":9,"text":"Mejor coordinación con clientes","textPreview":"Mejor coordinación con clientes","textChars":31,"textLines":1,"bbox":[470,330,270,62]}
+{"kind":"shape","id":"sh/j298faps","slide":9,"bbox":[812,255,328,172]}
+{"kind":"textbox","id":"sh/n2lwfidk","slide":9,"text":"Visión","textPreview":"Visión","textChars":6,"textLines":1,"bbox":[840,283,240,28]}
+{"kind":"textbox","id":"sh/m1cf6dcz","slide":9,"text":"Infraestructura digital para el cuidado de mascotas","textPreview":"Infraestructura digital para el cuidado de mascotas","textChars":51,"textLines":1,"bbox":[840,330,270,62]}
+{"kind":"textbox","id":"sh/9onyhsvq","slide":9,"text":"La expansión futura queda marcada como próxima etapa, no como promesa presente.","textPreview":"La expansión futura queda marcada como próxima etapa, no como promesa presente.","textChars":79,"textLines":1,"bbox":[72,580,930,28]}
+{"kind":"notes","id":"nt/dyha12","slide":9,"text":"Visión basada en el storyboard interno. Las etapas posteriores se presentan como futuras."}
+{"kind":"slide","id":"sl/l6h7ne","slide":10,"title":"La oportunidad","textShapes":8}
+{"kind":"textbox","id":"sh/grm983et","slide":10,"text":"La oportunidad","textPreview":"La oportunidad","textChars":14,"textLines":1,"bbox":[72,48,1040,58]}
+{"kind":"textbox","id":"sh/fqd8zyx8","slide":10,"text":"Digitalizar una tarea diaria antes de resolver problemas más amplios","textPreview":"Digitalizar una tarea diaria antes de resolver problemas más amplios","textChars":68,"textLines":1,"bbox":[72,102,1040,25]}
+{"kind":"shape","id":"sh/up476twn","slide":10,"bbox":[72,131,1136,2]}
+{"kind":"textbox","id":"sh/tovqxof2","slide":10,"text":"Una cita parece pequeña.","textPreview":"Una cita parece pequeña.","textChars":24,"textLines":1,"bbox":[72,208,600,58]}
+{"kind":"textbox","id":"sh/snmp4jeh","slide":10,"text":"Pero para un negocio, la agenda toca la relación con el cliente, la capacidad del equipo y la calidad de la operación.","textPreview":"Pero para un negocio, la agenda toca la relación con el cliente, la capacidad del equipo y la calidad de la operación.","textChars":118,"textLines":1,"bbox":[72,290,570,120]}
+{"kind":"shape","id":"sh/72t8vexc","slide":10,"bbox":[742,190,380,330]}
+{"kind":"textbox","id":"sh/61k72twr","slide":10,"text":"Punto de entrada","textPreview":"Punto de entrada","textChars":16,"textLines":1,"bbox":[784,234,260,25]}
+{"kind":"textbox","id":"sh/50bqtof6","slide":10,"text":"Reservas","textPreview":"Reservas","textChars":8,"textLines":1,"bbox":[784,280,270,53]}
+{"kind":"textbox","id":"sh/kz2p0jel","slide":10,"text":"Base para una plataforma que acompaña el crecimiento del negocio.","textPreview":"Base para una plataforma que acompaña el crecimiento del negocio.","textChars":65,"textLines":1,"bbox":[784,365,265,85]}
+{"kind":"textbox","id":"sh/udozexov","slide":10,"text":"La propuesta de AgendaPets comienza donde el valor resulta visible desde el primer día.","textPreview":"La propuesta de AgendaPets comienza donde el valor resulta visible desde el primer día.","textChars":87,"textLines":1,"bbox":[72,592,1000,45]}
+{"kind":"notes","id":"nt/l6h7ne","slide":10,"text":"Narrativa estratégica. No incluye métricas de mercado no suministradas por el usuario."}
+{"kind":"slide","id":"sl/kcftfb","slide":11,"title":"Menos tiempo coordinando citas.","textShapes":4}
+{"kind":"textbox","id":"sh/x07y54vi","slide":11,"text":"Menos tiempo coordinando citas.","textPreview":"Menos tiempo coordinando citas.","textChars":31,"textLines":1,"bbox":[72,232,850,70]}
+{"kind":"textbox","id":"sh/wfyxwzud","slide":11,"text":"Más tiempo cuidando mascotas.","textPreview":"Más tiempo cuidando mascotas.","textChars":29,"textLines":1,"bbox":[72,310,850,70]}
+{"kind":"textbox","id":"sh/na5gzudg","slide":11,"text":"AgendaPets está listo para convertir la reserva en una mejor experiencia para clientes y peluquerías.","textPreview":"AgendaPets está listo para convertir la reserva en una mejor experiencia para clientes y peluquerías.","textChars":101,"textLines":1,"bbox":[72,438,710,70]}
+{"kind":"textbox","id":"sh/m9wfqpcv","slide":11,"text":"Lanzamiento de producto","textPreview":"Lanzamiento de producto","textChars":23,"textLines":1,"bbox":[72,616,350,24]}
+{"kind":"image","id":"im/vapw3258","slide":11,"name":"","alt":"AgendaPets logo","bbox":[72,68,250,70]}
+{"kind":"notes","id":"nt/kcftfb","slide":11,"text":"Cierre de lanzamiento basado en el guion interno de AgendaPets."}

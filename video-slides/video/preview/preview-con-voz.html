@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaPets — Lanzamiento de Producto (Preview Con Audio Sincronizado)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sage: #7C9A4A;
+      --sage-dark: #5E7736;
+      --sage-light: #E8EFE0;
+      --sand: #F3EEE3;
+      --sand-dark: #E4DCcb;
+      --ink: #2B2B2B;
+      --ink-muted: #666666;
+      --terracotta: #D98B7B;
+      --white: #FFFFFF;
+      --shadow: rgba(43, 43, 43, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #161616;
+      color: #ECECEC;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    header {
+      width: 100%;
+      max-width: 1300px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #2D2D2D;
+    }
+    .brand-title {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-title span { color: var(--sage); }
+    .badge {
+      background: var(--sage);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge.preview-mode {
+      background: #4A5568;
+      border: 1px solid #718096;
+    }
+    .controls-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      background: #252525;
+      color: #EEE;
+      border: 1px solid #3E3E3E;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #333333; border-color: #555; }
+    .btn.active { background: var(--sage); color: white; border-color: var(--sage); }
+
+    /* Stage Container */
+    .stage-wrapper {
+      width: 100%;
+      max-width: 1300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .viewport {
+      background: var(--sand);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ratio-16-9 {
+      width: 1000px;
+      height: 562.5px;
+    }
+    .ratio-9-16 {
+      width: 360px;
+      height: 640px;
+    }
+
+    /* Ambient background on viewport */
+    .viewport::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sage-light) 0%, rgba(243, 238, 227, 0) 70%);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .scene-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justifyContent: center;
+      padding: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Floating Captions */
+    .caption-banner {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(43, 43, 43, 0.93);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      padding: 10px 24px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 10;
+      white-space: nowrap;
+      max-width: 90%;
+    }
+    .caption-tag {
+      background: var(--sage);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .caption-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* Timeline & Controls */
+    .player-panel {
+      width: 100%;
+      max-width: 1300px;
+      background: #202020;
+      border: 1px solid #2E2E2E;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .time-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #BBB;
+    }
+    .time-info strong { color: #FFF; }
+    .scrubber-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .scrubber {
+      width: 100%;
+      -webkit-appearance: none;
+      height: 8px;
+      border-radius: 4px;
+      background: #333;
+      outline: none;
+      cursor: pointer;
+    }
+    .scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--sage);
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(124, 154, 74, 0.8);
+      border: 2px solid white;
+    }
+
+    /* Scene blocks bar */
+    .scene-track {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+      height: 28px;
+    }
+    .scene-block {
+      background: #2C2C2C;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justifyContent: center;
+      color: #888;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      padding: 0 4px;
+      border: 1px solid #383838;
+    }
+    .scene-block:hover { background: #383838; color: #FFF; }
+    .scene-block.active {
+      background: var(--sage);
+      color: white;
+      border-color: var(--sage-dark);
+      box-shadow: 0 0 8px rgba(124, 154, 74, 0.5);
+    }
+
+    /* Spoken text teleprompter */
+    .teleprompter {
+      background: #181818;
+      border: 1px solid #2B2B2B;
+      border-radius: 8px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .teleprompter-badge {
+      background: #333;
+      color: #AAA;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .teleprompter-text {
+      font-size: 14px;
+      color: #E0E0E0;
+      line-height: 1.4;
+      font-style: italic;
+    }
+
+    /* Table & Details */
+    .info-table {
+      width: 100%;
+      max-width: 1300px;
+      border-collapse: collapse;
+      background: #1F1F1F;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2E2E2E;
+      margin-bottom: 40px;
+    }
+    .info-table th {
+      background: #272727;
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #AAA;
+      text-transform: uppercase;
+      border-bottom: 1px solid #333;
+    }
+    .info-table td {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #DDD;
+      border-bottom: 1px solid #2A2A2A;
+    }
+    .info-table tr:hover { background: #252525; }
+    .info-table tr.active-row {
+      background: rgba(124, 154, 74, 0.15);
+      border-left: 3px solid var(--sage);
+    }
+
+    /* Browser Mockup internal elements */
+    .mockup-window {
+      width: 95%;
+      height: 90%;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #E5E0D5;
+      position: relative;
+    }
+    .mockup-header {
+      height: 38px;
+      background: #F8F5EE;
+      border-bottom: 1px solid #EBE4D5;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 10px;
+    }
+    .dots { display: flex; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot.red { background: #FF5F56; }
+    .dot.yellow { background: #FFBD2E; }
+    .dot.green { background: #27C93F; }
+    .url-pill {
+      flex: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid #DDD6C6;
+      border-radius: 99px;
+      font-size: 11px;
+      color: #666;
+      padding: 3px 12px;
+      text-align: center;
+      font-family: monospace;
+    }
+    .mockup-body {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justifyContent: center;
+      background: #FAF7F0;
+    }
+    .screenshot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      Agenda<span>Pets</span>
+      <span class="badge">Lanzamiento de Producto</span>
+      <span class="badge preview-mode">Preview Con Voz (Aprobación)</span>
+    </div>
+    <div class="controls-top">
+      <button class="btn active" id="btn16x9" onclick="setRatio('16:9')">🖥️ 16:9 (1920×1080)</button>
+      <button class="btn" id="btn9x16" onclick="setRatio('9:16')">📱 9:16 (1080×1920)</button>
+      <button class="btn active" id="audioToggleBtn" onclick="toggleAudio()">🔊 Audio: ON</button>
+      <button class="btn" id="playBtn" onclick="togglePlay()">▶ Reproducir</button>
+    </div>
+  </header>
+
+  <!-- Stage Canvas -->
+  <div class="stage-wrapper">
+    <div class="viewport ratio-16-9" id="viewport">
+      <div class="scene-content" id="sceneContent">
+        <!-- Rendered via JS -->
+      </div>
+      <div class="caption-banner" id="captionBanner">
+        <span class="caption-tag" id="captionTag">Escena 1</span>
+        <span class="caption-text" id="captionText">Texto de pantalla</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player Controls -->
+  <div class="player-panel">
+    <div class="time-info">
+      <div>
+        Escena actual: <strong id="curSceneTitle">1. Logo + Categoría</strong>
+      </div>
+      <div>
+        Tiempo: <strong id="curTime">00:00.0</strong> / <strong>01:25.0</strong> &nbsp;|&nbsp; Frame: <strong id="curFrame">0</strong> / <strong>2550</strong> (30 fps)
+      </div>
+    </div>
+
+    <!-- Scrubber -->
+    <div class="scrubber-wrap">
+      <input type="range" class="scrubber" id="scrubber" min="0" max="2549" value="0" oninput="onScrub(this.value)">
+    </div>
+
+    <!-- Scene Segments Track (11 scenes) -->
+    <div class="scene-track" id="sceneTrack"></div>
+
+    <!-- Teleprompter for Voiceover Alignment -->
+    <div class="teleprompter">
+      <div class="teleprompter-badge">🎙️ Guion Locución (Audio 100% Sincronizado)</div>
+      <div class="teleprompter-text" id="voiceText">...</div>
+    </div>
+  </div>
+
+  <!-- Storyboard & Timings Table -->
+  <table class="info-table" id="timingTable">
+    <thead>
+      <tr>
+        <th>Escena</th>
+        <th>Tiempo</th>
+        <th>Frames</th>
+        <th>Público & Foco</th>
+        <th>Guion de Locución Propuesto</th>
+        <th>Claim Verificado</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <script>
+    const FPS = 30;
+    const TOTAL_FRAMES = 2550; // 85s @ 30fps
+    let currentFrame = 0;
+    let isPlaying = false;
+    let playInterval = null;
+    let currentRatio = '16:9';
+
+    const SCENES = [
+      {
+        id: '01-logo-category',
+        title: '1. Logo + Categoría',
+        from: 0,
+        to: 150,
+        tag: 'Categoría Oficial',
+        caption: 'AgendaPets es la plataforma de reservas para peluquerías de mascotas.',
+        voice: 'AgendaPets es la plataforma de reservas para peluquerías de mascotas.',
+        focus: 'Marca + Claridad Inmediata',
+        claim: 'Plataforma web de reservas para peluquerías caninas/felinas',
+        render: (ratio) => `
+          <div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: ${ratio==='9:16'?'90%':'700px'};">
+            <div style="display: inline-flex; align-items: center; gap: 8px; background: #E8EFE0; color: #5E7736; padding: 6px 18px; border-radius: 99px; font-size: 13px; font-weight: 700;">
+              📅 PLATAFORMA WEB OFICIAL DE RESERVAS 🐾
+            </div>
+            <img src="../public/assets/logo.png" style="height: ${ratio==='9:16'?'90px':'100px'}; width: auto; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.12));">
+            <h1 style="font-family: 'Comfortaa', sans-serif; font-size: ${ratio==='9:16'?'28px':'34px'}; color: #2B2B2B; line-height: 1.25;">
+              AgendaPets es la plataforma de reservas para peluquerías de mascotas.
+            </h1>
+            <p style="font-size: ${ratio==='9:16'?'16px':'17px'}; color: #666; line-height: 1.4;">
+              Una forma más simple de organizar el cuidado de tu mascota y el negocio de grooming.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: '02-problem',
+        title: '2. El Problema Operativo',
+        from: 150,
+        to: 465,
+        tag: 'Dolor Operativo',
+        caption: 'Mensajes pendientes. Horarios inciertos. Agenda difícil de coordinar.',
+        voice: 'En muchos negocios pequeños, cada cita todavía depende de una llamada, un mensaje o de que alguien tenga las manos libres para responder.',
+        focus: 'Peluquería (B2B) + Fricción',
+        claim: 'Problema real de interrupción al peluquero y espera del cliente',
+        render: (ratio) => `
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: ${ratio==='9:16'?'95%':'900px'};">
+            <div style="background: rgba(217,139,123,0.2); color: #B24531; padding: 6px 16px; border-radius: 99px; font-size: 12px; font-weight: 700;">
+              ⚠️ EL CUELLO DE BOTELLA OPERATIVO
+            </div>
+            <h2 style="font-family: 'Comfortaa', sans-serif; font-size: ${ratio==='9:16'?'22px':'26px'}; color: #2B2B2B; text-align: center;">
+              ¿Tu peluquería todavía coordina citas por llamadas y mensajes?
+            </h2>
+            <div style="display: grid; grid-template-columns: ${ratio==='9:16'?'1fr':'repeat(3, 1fr)'}; gap: 14px; width: 100%;">
+              <div style="background: white; padding: 18px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); border: 1px solid #EEE;">
+                <div style="font-size: 24px;">💬</div>
+                <strong style="color: #2B2B2B; font-size: 15px;">Mensajes pendientes</strong>
+                <p style="font-size: 12px; color: #777; margin-top: 6px;">12 chats sin leer mientras bañas a una mascota en la mesa.</p>
+              </div>
+              <div style="background: white; padding: 18px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); border: 1px solid #EEE;">
+                <div style="font-size: 24px;">📞</div>
+                <strong style="color: #2B2B2B; font-size: 15px;">Horarios inciertos</strong>
+                <p style="font-size: 12px; color: #777; margin-top: 6px;">Preguntas repetidas sobre precios y horas libres interrumpen el corte.</p>
+              </div>
+              <div style="background: white; padding: 18px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); border: 1px solid #EEE;">
+                <div style="font-size: 24px;">📓</div>
+                <strong style="color: #2B2B2B; font-size: 15px;">Agenda difícil</strong>
+                <p style="font-size: 12px; color: #777; margin-top: 6px;">Cruces de horarios, cuadernos tachados y cancelaciones sin control.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '03-insight',
+        title: '3. Insight del Conflicto',
+        from: 465,
+        to: 645,
+        tag: 'Conflicto Dual',
+        caption: 'Dos necesidades. Un mismo problema de coordinación.',
+        voice: 'El cliente espera claridad. El peluquero necesita concentrarse en cuidar animales.',
+        focus: 'Dual (Cliente vs Peluquería)',
+        claim: 'Demuestra el valor simbiótico sin exageraciones',
+        render: (ratio) => `
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: ${ratio==='9:16'?'95%':'850px'};">
+            <div style="background: rgba(217,139,123,0.2); color: #B24531; padding: 6px 16px; border-radius: 99px; font-size: 12px; font-weight: 700;">
+              ⚡ DOS NECESIDADES · UN MISMO PROBLEMA
+            </div>
+            <div style="display: grid; grid-template-columns: ${ratio==='9:16'?'1fr':'1fr 1fr'}; gap: 16px; width: 100%;">
+              <div style="background: white; padding: 22px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+                <div style="font-size: 28px;">🐕</div>
+                <strong style="color: #2B2B2B; font-size: 17px;">El Cliente espera claridad</strong>
+                <p style="font-size: 13px; color: #666; margin-top: 6px;">No sabe el precio exacto ni la duración, y no quiere esperar horas por una respuesta.</p>
+              </div>
+              <div style="background: white; padding: 22px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+                <div style="font-size: 28px;">✂️</div>
+                <strong style="color: #2B2B2B; font-size: 17px;">El Peluquero necesita foco</strong>
+                <p style="font-size: 13px; color: #666; margin-top: 6px;">Necesita atender a los perros con tijeras y agua, no contestar teléfonos con las manos mojadas.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '04-product',
+        title: '4. Presentación del Producto',
+        from: 645,
+        to: 870,
+        tag: 'La Transformación',
+        caption: 'Preguntar → Elegir → Reservar',
+        voice: 'AgendaPets convierte esa coordinación manual en una experiencia de reserva clara y organizada.',
+        focus: 'Propuesta de Valor + Transformación',
+        claim: 'Flujo estructurado en 3 pasos directos',
+        render: (ratio) => `
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: ${ratio==='9:16'?'95%':'850px'};">
+            <img src="../public/assets/logo.png" style="height: 60px; width: auto;">
+            <h2 style="font-family: 'Comfortaa', sans-serif; font-size: ${ratio==='9:16'?'22px':'28px'}; color: #2B2B2B; text-align: center;">
+              De la coordinación manual a una experiencia clara y organizada.
+            </h2>
+            <div style="display: flex; flex-direction: ${ratio==='9:16'?'column':'row'}; gap: 14px; width: 100%; justify-content: center; align-items: center;">
+              <div style="background: #EFECE6; padding: 14px 20px; border-radius: 10px; border: 1.5px dashed #AAA; text-align: center;">
+                <span style="font-size: 11px; font-weight: 700; color: #888;">ANTES</span>
+                <div style="font-size: 14px; font-weight: 700; color: #666; text-decoration: line-through;">Preguntar por chat</div>
+              </div>
+              <div style="color: #7C9A4A; font-weight: 900; font-size: 20px;">➔</div>
+              <div style="background: white; padding: 14px 20px; border-radius: 10px; border: 2px solid #7C9A4A; text-align: center; box-shadow: 0 6px 20px rgba(124,154,74,0.15);">
+                <span style="font-size: 11px; font-weight: 700; color: #5E7736;">PASO 1</span>
+                <div style="font-size: 15px; font-weight: 700; color: #2B2B2B;">Elegir servicios & precios</div>
+              </div>
+              <div style="color: #7C9A4A; font-weight: 900; font-size: 20px;">➔</div>
+              <div style="background: #7C9A4A; color: white; padding: 14px 20px; border-radius: 10px; text-align: center; box-shadow: 0 8px 24px rgba(124,154,74,0.3);">
+                <span style="font-size: 11px; font-weight: 700; opacity: 0.9;">PASO 2</span>
+                <div style="font-size: 15px; font-weight: 700;">Reservar turno libre</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '05-services',
+        title: '5. Cliente: Servicios y Precios',
+        from: 870,
+        to: 1140,
+        tag: 'Catálogo y Precios',
+        caption: 'Servicios claros. Precios visibles.',
+        voice: 'El cliente descubre los servicios, conoce el precio y elige lo que necesita su mascota.',
+        focus: 'Demo Producto Real (B2C)',
+        claim: 'Precios verificados en COP ($65.000 + $45.000 = $110.000 COP, 105 min)',
+        img: '../public/screenshots/paso1_servicios.png',
+        url: 'agenda-pets-pi.vercel.app/reservar.html',
+        badge: 'Total: $ 110.000 COP · 105 min',
+        cursor: { x: '38%', y: '42%', label: '✓ Baño Básico + Corte' }
+      },
+      {
+        id: '06-availability',
+        title: '6. Cliente: Mascota y Horario',
+        from: 1140,
+        to: 1410,
+        tag: 'Mascota & Calendario',
+        caption: 'Conoce a la mascota. Muestra disponibilidad.',
+        voice: 'Registra sus datos, consulta los horarios disponibles y elige un turno sin depender de una conversación.',
+        focus: 'Demo Producto Real (B2C)',
+        claim: 'Ficha de mascota (Firulais, Golden Retriever, nota) y turnos libres verificados',
+        img: '../public/screenshots/paso3_fecha_hora.png',
+        url: 'agenda-pets-pi.vercel.app/reservar.html?paso=3',
+        badge: 'Miércoles · 10:00 AM Disponible',
+        cursor: { x: '38%', y: '58%', label: '10:00 AM · Turno Libre' }
+      },
+      {
+        id: '07-booking',
+        title: '7. Cliente: Confirmar y Mis Citas',
+        from: 1410,
+        to: 1650,
+        tag: 'Autonomía B2C',
+        caption: 'Reserva. Consulta. Reprograma.',
+        voice: 'La cita queda registrada y, si los planes cambian, puede reprogramar o cancelar desde Mis citas.',
+        focus: 'Demo Producto Real (B2C)',
+        claim: 'Confirmación persistida en PostgreSQL y vista citas-usuario.html funcional',
+        img: '../public/screenshots/cita_confirmada_modal.png',
+        url: 'agenda-pets-pi.vercel.app/reservar.html',
+        badge: '¡Cita Confirmada! · Persistida',
+        cursor: { x: '50%', y: '60%', label: '✓ Confirmar Cuenta' }
+      },
+      {
+        id: '08-admin',
+        title: '8. Admin: Operar el Negocio',
+        from: 1650,
+        to: 1920,
+        tag: 'Panel Admin Real',
+        caption: 'El negocio controla su catálogo.',
+        voice: 'Desde el panel administrativo, la peluquería mantiene sus servicios y precios actualizados.',
+        focus: 'Demo Producto Real (B2B)',
+        claim: 'Panel /VAdmin/mis-servicios.html funcional (edición, precios, visibilidad sin código)',
+        img: '../public/screenshots/admin_mis_servicios.png',
+        url: 'agenda-pets-pi.vercel.app/VAdmin/mis-servicios.html',
+        badge: 'Catálogo en Vivo: Edita precio y visibilidad',
+        cursor: { x: '68%', y: '35%', label: '✎ Editar Servicio' }
+      },
+      {
+        id: '09-value',
+        title: '9. Valor para Cada Lado',
+        from: 1920,
+        to: 2130,
+        tag: 'Beneficio Dual',
+        caption: 'Simple para reservar. Ordenado para operar.',
+        voice: 'Para el cliente, menos espera. Para la peluquería, menos coordinación manual.',
+        focus: 'Split Screen B2C + B2B',
+        claim: 'Beneficio real medible: autonomía de cliente y foco operativo para la peluquería',
+        render: (ratio) => `
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: ${ratio==='9:16'?'95%':'850px'};">
+            <div style="background: #E8EFE0; color: #5E7736; padding: 6px 16px; border-radius: 99px; font-size: 12px; font-weight: 700;">
+              ✨ VALOR COMPROBADO PARA AMBAS PARTES
+            </div>
+            <div style="display: grid; grid-template-columns: ${ratio==='9:16'?'1fr':'1fr 1fr'}; gap: 16px; width: 100%;">
+              <div style="background: white; padding: 22px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-top: 4px solid #7C9A4A;">
+                <span style="background: #F3EEE3; color: #2B2B2B; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px;">CLIENTE (B2C)</span>
+                <h3 style="color: #2B2B2B; margin-top: 10px; font-size: 17px;">Menos espera</h3>
+                <p style="font-size: 13px; color: #666; margin-top: 6px;">Precios en COP conocidos de antemano, confirmación inmediata y autogestión 24/7.</p>
+              </div>
+              <div style="background: white; padding: 22px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-top: 4px solid #5E7736;">
+                <span style="background: #F3EEE3; color: #2B2B2B; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px;">PELUQUERÍA (B2B)</span>
+                <h3 style="color: #2B2B2B; margin-top: 10px; font-size: 17px;">Menos coordinación manual</h3>
+                <p style="font-size: 13px; color: #666; margin-top: 6px;">Catálogo administrado sin soporte técnico y agenda ordenada sin llamadas interrumpidas.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '10-vision',
+        title: '10. Wedge y Visión Futura',
+        from: 2130,
+        to: 2370,
+        tag: 'Wedge & Expansión',
+        caption: 'Diseñado para peluquerías pequeñas. Próximamente: recordatorios, pagos e historial.',
+        voice: 'AgendaPets empieza con un problema específico: hacer más simple la operación de los pequeños negocios de grooming.',
+        focus: 'Estrategia / VC & Roadmap',
+        claim: 'Roadmap explícitamente etiquetado como "Próximamente" (cero engaño)',
+        render: (ratio) => `
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: ${ratio==='9:16'?'95%':'850px'}; text-align: center;">
+            <div style="background: #E8EFE0; color: #5E7736; padding: 6px 16px; border-radius: 99px; font-size: 12px; font-weight: 700;">
+              🎯 ENFOQUE VERTICAL · EL PRIMER PASO
+            </div>
+            <div style="background: white; padding: 20px 28px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); width: 100%;">
+              <h3 style="font-family: 'Comfortaa', sans-serif; font-size: 22px; color: #2B2B2B;">Diseñado para peluquerías pequeñas.</h3>
+              <p style="font-size: 14px; color: #666; margin-top: 6px;">Un producto ágil que resuelve la fricción número 1: la coordinación de citas.</p>
+            </div>
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: #FFF4E6; color: #B26200; padding: 4px 14px; border-radius: 99px; font-size: 11px; font-weight: 800; letter-spacing: 1px;">
+              🚀 PRÓXIMAMENTE (ROADMAP FUTURO)
+            </div>
+            <div style="display: grid; grid-template-columns: ${ratio==='9:16'?'1fr':'repeat(3, 1fr)'}; gap: 10px; width: 100%;">
+              <div style="background: rgba(255,255,255,0.7); padding: 12px; border-radius: 8px; border: 1px dashed #CCC; font-size: 12px; font-weight: 600; color: #444;">
+                🔔 Recordatorios de cita
+              </div>
+              <div style="background: rgba(255,255,255,0.7); padding: 12px; border-radius: 8px; border: 1px dashed #CCC; font-size: 12px; font-weight: 600; color: #444;">
+                💳 Pagos digitales
+              </div>
+              <div style="background: rgba(255,255,255,0.7); padding: 12px; border-radius: 8px; border: 1px dashed #CCC; font-size: 12px; font-weight: 600; color: #444;">
+                📋 Historial de cuidado
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: '11-cta',
+        title: '11. Cierre y CTA',
+        from: 2370,
+        to: 2550,
+        tag: 'Lanzamiento Oficial',
+        caption: 'Organiza tu peluquería con AgendaPets.',
+        voice: 'AgendaPets. Menos tiempo coordinando citas. Más tiempo cuidando mascotas.',
+        focus: 'Cierre B2B + Llamado a la Acción',
+        claim: 'URL real verificada agenda-pets-pi.vercel.app',
+        render: (ratio) => `
+          <div style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+            <div style="width: 80px; height: 80px; background: white; border-radius: 20px; padding: 12px; box-shadow: 0 12px 30px rgba(124, 154, 74, 0.3);">
+              <img src="../public/assets/logo.png" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <h1 style="font-family: 'Comfortaa', sans-serif; font-size: 36px; color: #2B2B2B; margin: 0;">Agenda<span style="color: #7C9A4A;">Pets</span></h1>
+            <p style="font-size: 17px; font-weight: 600; color: #2B2B2B; margin: 0;">Menos tiempo coordinando citas.</p>
+            <p style="font-size: 17px; font-weight: 700; color: #5E7736; margin: 0;">Más tiempo cuidando mascotas.</p>
+            <div style="background: #7C9A4A; color: white; font-weight: 700; padding: 14px 34px; border-radius: 99px; margin-top: 8px; font-size: 16px; box-shadow: 0 8px 24px rgba(124, 154, 74, 0.4);">
+              Organiza tu peluquería con AgendaPets
+            </div>
+            <span style="font-size: 14px; color: #666; font-weight: 600; margin-top: 4px;">🌐 agenda-pets-pi.vercel.app</span>
+          </div>
+        `
+      }
+    ];
+
+    // Build timeline blocks and table
+    const sceneTrack = document.getElementById('sceneTrack');
+    const tableBody = document.getElementById('tableBody');
+
+    SCENES.forEach((s, idx) => {
+      // Scene block on timeline
+      const widthPct = ((s.to - s.from) / TOTAL_FRAMES * 100).toFixed(2);
+      const block = document.createElement('div');
+      block.className = 'scene-block';
+      block.style.width = widthPct + '%';
+      block.textContent = `${idx + 1}`;
+      block.title = `${s.title} (${((s.to - s.from)/FPS).toFixed(1)}s)`;
+      block.onclick = () => jumpTo(s.from);
+      sceneTrack.appendChild(block);
+
+      // Table row
+      const tr = document.createElement('tr');
+      tr.onclick = () => jumpTo(s.from);
+      tr.style.cursor = 'pointer';
+      tr.innerHTML = `
+        <td><strong>${s.title}</strong></td>
+        <td>${(s.from/FPS).toFixed(1)}s – ${(s.to/FPS).toFixed(1)}s</td>
+        <td>${s.from} – ${s.to}</td>
+        <td><span style="color: #8AE076; font-weight:600;">${s.focus}</span></td>
+        <td><em>"${s.voice}"</em></td>
+        <td><small style="color: #BBB;">${s.claim}</small></td>
+      `;
+      tableBody.appendChild(tr);
+    });
+
+    function setRatio(ratio) {
+      currentRatio = ratio;
+      const vp = document.getElementById('viewport');
+      document.getElementById('btn16x9').classList.toggle('active', ratio === '16:9');
+      document.getElementById('btn9x16').classList.toggle('active', ratio === '9:16');
+      if (ratio === '16:9') {
+        vp.className = 'viewport ratio-16-9';
+      } else {
+        vp.className = 'viewport ratio-9-16';
+      }
+      renderFrame();
+    }
+
+    function getSceneIndex(frame) {
+      for (let i = 0; i < SCENES.length; i++) {
+        if (frame >= SCENES[i].from && frame < SCENES[i].to) return i;
+      }
+      return SCENES.length - 1;
+    }
+
+    function renderFrame() {
+      const idx = getSceneIndex(currentFrame);
+      const scene = SCENES[idx];
+      const contentEl = document.getElementById('sceneContent');
+      const tagEl = document.getElementById('captionTag');
+      const textEl = document.getElementById('captionText');
+      const voiceEl = document.getElementById('voiceText');
+      const curTitleEl = document.getElementById('curSceneTitle');
+
+      tagEl.textContent = scene.tag;
+      textEl.textContent = scene.caption;
+      voiceEl.textContent = scene.voice;
+      curTitleEl.textContent = scene.title;
+
+      if (scene.render) {
+        contentEl.innerHTML = scene.render(currentRatio);
+      } else {
+        contentEl.innerHTML = `
+          <div class="mockup-window">
+            <div class="mockup-header">
+              <div class="dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="url-pill">🔒 ${scene.url}</div>
+            </div>
+            <div class="mockup-body">
+              <img src="${scene.img}" class="screenshot-img" alt="Screenshot">
+              ${scene.cursor ? `
+                <div style="position: absolute; left: ${scene.cursor.x}; top: ${scene.cursor.y}; display: flex; align-items: center; gap: 8px; z-index: 10;">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));">
+                    <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.91c.45 0 .67-.54.35-.85L5.5 3.21z" fill="#7C9A4A" stroke="#FFFFFF" stroke-width="1.8"/>
+                  </svg>
+                  <span style="background: #2B2B2B; color: white; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.25); white-space: nowrap;">
+                    ${scene.cursor.label}
+                  </span>
+                </div>
+              ` : ''}
+              ${scene.badge ? `
+                <div style="position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.96); padding: 8px 14px; border-radius: 10px; font-size: 11px; font-weight: 700; color: #5E7736; box-shadow: 0 8px 20px rgba(0,0,0,0.15); border: 1.5px solid #7C9A4A; z-index: 10;">
+                  💰 ${scene.badge}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // Update Scrubber & Display
+      document.getElementById('scrubber').value = currentFrame;
+      document.getElementById('curFrame').textContent = currentFrame;
+      const secs = (currentFrame / FPS).toFixed(1);
+      const min = Math.floor(secs / 60);
+      const remSec = (secs % 60).toFixed(1);
+      document.getElementById('curTime').textContent = `${String(min).padStart(2,'0')}:${String(remSec).padStart(4,'0')}`;
+
+      // Highlight Active Scene in track and table
+      document.querySelectorAll('.scene-block').forEach((b, i) => b.classList.toggle('active', i === idx));
+            // Highlight Active Scene in track and table
+      document.querySelectorAll('.scene-block').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.querySelectorAll('#timingTable tbody tr').forEach((r, i) => r.classList.toggle('active-row', i === idx));
+
+      // Audio sync
+      if (isPlaying && isAudioEnabled) {
+        if (lastPlayedSceneIdx !== idx) {
+          playSceneAudio(scene.id);
+          lastPlayedSceneIdx = idx;
+        }
+      }
+    }
+
+        let isAudioEnabled = true;
+    let currentAudioEl = null;
+    let lastPlayedSceneIdx = -1;
+
+    function toggleAudio() {
+      isAudioEnabled = !isAudioEnabled;
+      const btn = document.getElementById('audioToggleBtn');
+      btn.textContent = isAudioEnabled ? '🔊 Audio: ON' : '🔇 Audio: OFF';
+      btn.classList.toggle('active', isAudioEnabled);
+      if (!isAudioEnabled && currentAudioEl) {
+        currentAudioEl.pause();
+      }
+    }
+
+    function playSceneAudio(sceneId) {
+      if (!isAudioEnabled) return;
+      if (currentAudioEl) {
+        currentAudioEl.pause();
+        currentAudioEl = null;
+      }
+      const filename = sceneId.startsWith('scene') ? sceneId : ('scene' + sceneId);
+      const path = '../public/audio/voiceover/' + filename + '.mp3';
+      currentAudioEl = new Audio(path);
+      currentAudioEl.play().catch(e => {});
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById('playBtn');
+      if (isPlaying) {
+        btn.textContent = '⏸ Pausar';
+        btn.classList.add('active');
+        const idx = getSceneIndex(currentFrame);
+        playSceneAudio(SCENES[idx].id);
+        lastPlayedSceneIdx = idx;
+        playInterval = setInterval(() => {
+          currentFrame = (currentFrame + 1) % TOTAL_FRAMES;
+          renderFrame();
+        }, 1000 / FPS);
+      } else {
+        btn.textContent = '▶ Reproducir';
+        btn.classList.remove('active');
+        clearInterval(playInterval);
+        if (currentAudioEl) currentAudioEl.pause();
+      }
+    }
+
+    function onScrub(val) {
+      currentFrame = parseInt(val, 10);
+      if (currentAudioEl) currentAudioEl.pause();
+      lastPlayedSceneIdx = -1;
+      renderFrame();
+    }
+
+    function jumpTo(frame) {
+      currentFrame = frame;
+      if (currentAudioEl) currentAudioEl.pause();
+      lastPlayedSceneIdx = -1;
+      renderFrame();
+      if (isPlaying) {
+        const idx = getSceneIndex(currentFrame);
+        playSceneAudio(SCENES[idx].id);
+        lastPlayedSceneIdx = idx;
+      }
+    }
+
+    // Initial render
+    renderFrame();
+  </script>
+</body>
+</html>

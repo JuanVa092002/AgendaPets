@@ -1,0 +1,55 @@
+@startuml sdlc-agendapets
+!theme plain
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam linetype ortho
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.2
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+skinparam node {
+  BackgroundColor #FFF7ED
+  BorderColor #C2410C
+}
+
+title Ciclo técnico - de un cambio a producción\n
+
+rectangle "1. Cambio en main" as DEV
+node "2. GitHub Actions" as CI {
+  rectangle "Java 17" as J
+  rectangle "pruebas Maven" as T
+}
+rectangle "3. Mismo repositorio\nmisma rama\nSHA de 40 caracteres" as GATE
+node "4. PC" as PC {
+  rectangle "Copia de trabajo\naparte del checkout" as WT
+  rectangle "Pruebas otra vez" as T2
+  rectangle "Nuevo contenedor" as UP
+  rectangle "Si falla, imagen anterior" as RB
+}
+rectangle "5. Health local\ny health público" as H
+rectangle "6. Clientes" as U
+
+DEV --> CI
+CI --> GATE : solo si las pruebas pasan
+GATE --> WT
+WT --> T2
+T2 --> UP
+UP --> H
+H --> RB : si el health falla
+H --> U : si responde
+
+note right of WT
+  El checkout que ya está
+  en producción no se mueve.
+end note
+
+note bottom of PC
+  Un despliegue en curso
+  no se cancela por el siguiente.
+end note
+
+@enduml

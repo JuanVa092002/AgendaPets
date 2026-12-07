@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+cloudflared.env
+secrets/
+backups/
+target/
+*.pem
+*.key
+*.p12

@@ -418,105 +418,55 @@ body.lp .navbar.is-scrolled .btn-reserva {
   justify-content: flex-end;
 }
 
-/* Ticket Vivo */
-.lp-ticket {
+.lp-demo {
+  align-self: start;
+  width: min(100%, 24rem);
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #bfd3aa;
+  border-radius: 20px;
+  background: #f5f8ec;
+  color: #182c22;
+  box-shadow: 0 16px 35px #061a1466;
+  scroll-margin-top: 7rem;
+  text-align: left;
+}
+
+.lp-demo h2 { margin: 0 0 1rem; font-size: clamp(1.35rem, 3vw, 1.9rem); }
+.lp-demo .lp-demo__eyebrow { margin: 0 0 .35rem; color: #395747; font-size: .7rem; font-weight: 700; letter-spacing: .07em; }
+.lp-demo label, .lp-demo legend { font-size: .85rem; font-weight: 650; }
+.lp-demo fieldset { padding: 0; margin: .9rem 0; border: 0; min-width: 0; }
+.lp-demo legend { float: none; width: auto; margin-bottom: .4rem; }
+.lp-demo select, .lp-demo button {
   width: 100%;
-  max-width: 320px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 18px;
-  padding: 1.25rem;
-  color: #FFFFFF;
+  min-height: 44px;
+  border-radius: 9px;
+  padding: .45rem .65rem;
+  font: inherit;
 }
+.lp-demo select { background: #fff; color: inherit; border: 1px solid #748674; }
+.lp-demo button { background: #193f30; border: 1px solid #193f30; color: #fff; font-weight: 650; }
+.lp-demo button:hover { background: #29543e; }
+.lp-demo__slots { display: flex; flex-wrap: wrap; gap: .35rem; }
+.lp-demo__slots label { position: relative; cursor: pointer; }
+.lp-demo__slots input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.lp-demo__slots span {
+  display: grid;
+  place-content: center;
+  min-height: 44px;
+  padding: .25rem .5rem;
+  border: 1px solid #748674;
+  border-radius: 8px;
+}
+.lp-demo__slots input:checked + span { background: #dcebc8; border-color: #294e37; box-shadow: inset 0 0 0 1px #294e37; }
+.lp-demo :is(button, select):focus-visible, .lp-demo__slots input:focus-visible + span {
+  outline: 2px solid #234b36;
+  outline-offset: 3px;
+}
+.lp-demo .lp-demo__summary { margin: 0 0 .6rem; font-weight: 700; }
+.lp-demo__agenda { margin-top: .75rem; padding: .65rem .75rem; border-inline-start: 3px solid #446c4c; background: #e6efdb; border-radius: 6px; }
+.lp-demo__agenda p { margin: .2rem 0 0; font-size: .85rem; }
 
-.lp-ticket__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.72);
-  margin-bottom: 1rem;
-}
-
-.lp-ping {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--lp-glow);
-  display: inline-block;
-}
-
-.lp-ping i {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background-color: var(--lp-glow);
-  animation: lp-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes lp-ping {
-  75%, 100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
-.lp-ticket__rows {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  margin-bottom: 1rem !important;
-}
-
-.lp-ticket__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.8125rem;
-  opacity: 0.35;
-  transform: translateY(6px);
-  transition:
-    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.lp-ticket__row.is-active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.lp-ticket__k {
-  color: rgba(255, 255, 255, 0.62);
-}
-
-.lp-ticket__v {
-  font-weight: 500;
-  text-align: right;
-}
-
-.lp-ticket__v--ok {
-  color: var(--lp-glow);
-}
-
-.lp-ticket__bar {
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  overflow: hidden;
-}
-
-.lp-ticket__bar span {
-  display: block;
-  height: 100%;
-  width: 25%;
-  background-color: var(--lp-glow);
-  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
 
 /* Franja de Impacto */
 .lp-impact {
@@ -1563,7 +1513,6 @@ body.lp .footer {
   .lp-vmq__track,
   .lp-iso-layer,
   .lp-dash-beams,
-  .lp-ping i,
   .lp-state-arrow {
     animation: none !important;
   }

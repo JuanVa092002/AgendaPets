@@ -1,0 +1,81 @@
+@startuml red-agendapets
+!theme plain
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 11
+skinparam linetype ortho
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.2
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+skinparam node {
+  BackgroundColor #FFF7ED
+  BorderColor #C2410C
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #475569
+}
+skinparam cloud {
+  BackgroundColor #EFF6FF
+  BorderColor #1D4ED8
+}
+skinparam actor {
+  BackgroundColor #F1F5F9
+  BorderColor #334155
+}
+
+title Red del PC - cómo llega una petición a AgendaPets\n
+
+actor "Navegador\nsitio-xxxx" as Browser
+
+cloud "Internet" as Net {
+  rectangle "DNS\nzona-xxxx" as DNS
+  rectangle "Cloudflare Edge\ncierra TLS" as Edge
+}
+
+node "Windows + Docker Desktop\nmotor WSL2" as WIN {
+  node "Ubuntu\nsystemd" as UBU {
+    rectangle "red Docker\nred-xxxx" as NET {
+      component "cloudflared\ntunel-xxxx" as CFD
+      rectangle "Rutas del mismo túnel" as ROUTES {
+        rectangle "api-xxxx\n→ contenedor-xxxx\npuerto-x" as R1
+        rectangle "otro proyecto\n→ servicio-yyyy" as R2
+        rectangle "otro proyecto\n→ servicio-zzzz" as R3
+      }
+    }
+  }
+}
+
+database "PostgreSQL\nen la nube" as DB
+
+Browser --> DNS : 1. resuelve el nombre
+DNS --> Edge : 2. CNAME al túnel
+Browser --> Edge : 3. HTTPS
+Edge --> CFD : 4. el túnel ya salió del PC
+CFD --> R1 : 5. el hostname elige la ruta
+R1 --> DB : 6. la API lee y escribe
+
+note bottom of CFD
+  Publicar esta API
+  no reinicia el túnel.
+  Las otras rutas siguen.
+end note
+
+legend right
+  |= Concepto |= Aquí |
+  | Túnel | Una salida. Varias rutas. |
+  | Ruta | Un nombre y un contenedor. |
+  | puerto-x | Dentro del contenedor. |
+  | Puerto local | Solo para probar en el PC. |
+  | red-xxxx | Compartida. Cada Compose es propio. |
+endlegend
+
+@enduml

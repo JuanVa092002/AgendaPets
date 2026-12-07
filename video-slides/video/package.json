@@ -1,0 +1,24 @@
+{
+  "name": "agendapets-video",
+  "version": "1.0.0",
+  "description": "Video de producto para AgendaPets con Remotion",
+  "scripts": {
+    "start": "remotion preview",
+    "typecheck": "tsc --noEmit",
+    "build:16x9": "remotion render src/index.ts AgendaPetsLaunch16x9 out/agendapets-16x9.mp4",
+    "build:9x16": "remotion render src/index.ts AgendaPetsLaunch9x16 out/agendapets-9x16.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.200",
+    "@remotion/player": "^4.0.200",
+    "@rspack/binding-linux-x64-gnu": "^2.3.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.200"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.3.0"
+  }
+}

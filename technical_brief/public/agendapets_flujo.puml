@@ -1,0 +1,60 @@
+@startuml flujo-agendapets
+!theme plain
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam linetype ortho
+skinparam ArrowColor #334155
+skinparam ArrowThickness 1.2
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+skinparam node {
+  BackgroundColor #FFF7ED
+  BorderColor #C2410C
+}
+
+title Diagrama de Flujo - Una cita en AgendaPets\n
+
+file "Catálogo de servicios\nvisible sin sesión" as CAT
+rectangle "Horas ya tomadas\nsolo fecha y hora" as OCUP
+actor "Cliente" as C
+rectangle "Elige hora libre" as ELIGE
+rectangle "PENDIENTE" as PEN
+rectangle "BORRADOR\nno bloquea la hora" as BOR
+rectangle "CANCELADA\nlibera la hora" as CAN
+actor "Administrador" as A
+database "Precio sumado\nen el servidor" as PRE
+
+CAT --> ELIGE
+OCUP --> ELIGE
+C --> ELIGE
+ELIGE --> PEN
+PEN --> BOR
+PEN --> CAN
+A --> PEN : cambia el estado
+ELIGE --> PRE
+PRE --> PEN
+
+note right of OCUP
+  No salen nombre de mascota
+  ni correo del dueño.
+end note
+
+note bottom of PRE
+  El navegador no manda el total.
+  La API lo calcula con el catálogo.
+end note
+
+note right of CAN
+  Una cita cancelada o en borrador
+  no ocupa el calendario.
+end note
+
+@enduml

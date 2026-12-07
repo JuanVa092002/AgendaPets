@@ -1,0 +1,43 @@
+﻿1
+00:00:00,300 --> 00:00:04,500
+AgendaPets es la plataforma de reservas para peluquerías de mascotas.
+
+2
+00:00:05,300 --> 00:00:15,100
+En muchos negocios pequeños, cada cita todavía depende de una llamada, un mensaje o de que alguien tenga las manos libres para responder.
+
+3
+00:00:15,800 --> 00:00:20,500
+El cliente espera claridad. El peluquero necesita concentrarse en cuidar animales.
+
+4
+00:00:21,800 --> 00:00:28,400
+AgendaPets convierte esa coordinación manual en una experiencia de reserva clara y organizada.
+
+5
+00:00:29,300 --> 00:00:34,700
+El cliente descubre los servicios, conoce el precio y elige lo que necesita su mascota.
+
+6
+00:00:38,300 --> 00:00:44,500
+Registra sus datos, consulta los horarios disponibles y elige un turno sin depender de una conversación.
+
+7
+00:00:47,300 --> 00:00:53,600
+La cita queda registrada y, si los planes cambian, puede reprogramar o cancelar desde Mis citas.
+
+8
+00:00:55,300 --> 00:01:00,800
+Desde el panel administrativo, la peluquería mantiene sus servicios y precios actualizados.
+
+9
+00:01:04,300 --> 00:01:10,700
+Para el cliente, menos espera. Para la peluquería, menos coordinación manual.
+
+10
+00:01:11,300 --> 00:01:18,900
+AgendaPets empieza con un problema específico: hacer más simple la operación de los pequeños negocios de grooming.
+
+11
+00:01:19,300 --> 00:01:25,000
+AgendaPets. Menos tiempo coordinando citas. Más tiempo cuidando mascotas.

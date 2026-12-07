@@ -50,7 +50,7 @@
                                 Empieza gratis
                                 <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </a>
-                            <a href="reservar.html" class="lp-btn lp-btn--line-light">Ver demo de reserva</a>
+                            <a href="#demo-reserva" class="lp-btn lp-btn--line-light">Ver demo de reserva</a>
                         </div>
                         <p class="lp-hero__trust" data-reveal style="--d: 440ms">
                             <span><i class="bi bi-check2" aria-hidden="true"></i>Sin instalaciones</span>
@@ -60,30 +60,32 @@
                     </div>
 
                     <div class="lp-hero__side">
-                        <aside class="lp-ticket" aria-label="Vista previa de una reserva en curso">
-                            <div class="lp-ticket__head">
-                                <span class="lp-mono">RESERVA EN CURSO</span>
-                                <span class="lp-ping" aria-hidden="true"><i></i></span>
+                        <aside class="lp-demo" id="demo-reserva" aria-labelledby="demo-titulo">
+                            <p class="lp-demo__eyebrow">DEMO · DATOS DE EJEMPLO</p>
+                            <h2 id="demo-titulo">Una cita para Luna</h2>
+                            <div id="demo-controles" hidden>
+                                <label for="demo-servicio">Servicio</label>
+                                <select id="demo-servicio">
+                                    <option data-price="45000" data-duration="45">Baño y secado</option>
+                                    <option data-price="65000" data-duration="75">Baño y corte</option>
+                                    <option data-price="95000" data-duration="90">Spa completo</option>
+                                </select>
+                                <fieldset>
+                                    <legend>Jueves · Elige un turno</legend>
+                                    <div class="lp-demo__slots">
+                                        <label><input type="radio" name="demo-hora" value="9:30 a. m." checked><span>9:30 a. m.</span></label>
+                                        <label><input type="radio" name="demo-hora" value="11:00 a. m."><span>11:00 a. m.</span></label>
+                                        <label><input type="radio" name="demo-hora" value="3:00 p. m."><span>3:00 p. m.</span></label>
+                                    </div>
+                                </fieldset>
+                                <p class="lp-demo__summary" id="demo-resumen" aria-live="polite"></p>
+                                <button type="button" id="demo-confirmar" aria-controls="demo-agenda" aria-expanded="false">Ver cita en la agenda</button>
+                                <div class="lp-demo__agenda" id="demo-agenda" hidden>
+                                    <strong>Agenda de la peluquería</strong>
+                                    <p id="demo-cita" role="status"></p>
+                                </div>
                             </div>
-                            <ul class="lp-ticket__rows">
-                                <li class="lp-ticket__row is-active" data-step="0">
-                                    <span class="lp-ticket__k">Servicio</span>
-                                    <span class="lp-ticket__v">Baño + Corte</span>
-                                </li>
-                                <li class="lp-ticket__row" data-step="1">
-                                    <span class="lp-ticket__k">Mascota</span>
-                                    <span class="lp-ticket__v">Luna, Poodle mediano</span>
-                                </li>
-                                <li class="lp-ticket__row" data-step="2">
-                                    <span class="lp-ticket__k">Horario</span>
-                                    <span class="lp-ticket__v">Jue 3:00 PM</span>
-                                </li>
-                                <li class="lp-ticket__row" data-step="3">
-                                    <span class="lp-ticket__k">Estado</span>
-                                    <span class="lp-ticket__v lp-ticket__v--ok">Confirmada <i class="bi bi-check2" aria-hidden="true"></i></span>
-                                </li>
-                            </ul>
-                            <div class="lp-ticket__bar" aria-hidden="true"><span id="lp-ticket-progress"></span></div>
+                            <noscript><p>Ejemplo de reserva: Luna · Baño y secado · Jueves a las 9:30 a. m.</p></noscript>
                         </aside>
                     </div>
 
@@ -899,7 +901,7 @@
                             Empieza gratis
                             <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
-                        <a href="reservar.html" class="lp-btn lp-btn--line-light">
+                        <a href="#demo-reserva" class="lp-btn lp-btn--line-light">
                             Ver demo de reserva
                         </a>
                     </div>
@@ -913,7 +915,7 @@
     <div class="lp-dock" id="lp-dock" aria-label="Acceso rápido">
         <span class="lp-dock__brand lp-mono">AgendaPets · Software para peluquerías</span>
         <div class="lp-dock__actions">
-            <a href="reservar.html" class="lp-dock__sec">Ver demo</a>
+            <a href="#demo-reserva" class="lp-dock__sec">Ver demo</a>
             <a href="iniciarSesion.html?mode=register" class="lp-dock__cta">Empieza gratis <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="lp-dock__wsp" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
         </div>
